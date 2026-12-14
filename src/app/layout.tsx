@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import { ScrollReveals } from '@/components/scroll-reveals';
 import { getSiteUrl, isIndexable, siteName } from '@/lib/site';
 import './globals.css';
+import './hero.css';
+import './motion.css';
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
@@ -26,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
+        <ScrollReveals />
       </body>
     </html>
   );

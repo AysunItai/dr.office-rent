@@ -1,8 +1,8 @@
 .cover {
   position: absolute;
   inset: auto 0 0;
-  padding: 64px 28px 24px;
-  background: linear-gradient(transparent, #0b1f3aec 48%);
+  padding: 40px 28px 22px;
+  background: linear-gradient(transparent, #0b1f3ae0 40px, #0b1f3af0);
   color: var(--ivory);
 }
 .eyebrow {
@@ -11,9 +11,9 @@
   font-weight: 500;
 }
 .cover h3 {
-  font-size: clamp(27px, 3vw, 40px);
+  font-size: clamp(27px, 2.7vw, 38px);
   line-height: 1.1;
-  margin: 12px 0 18px;
+  margin: 8px 0 12px;
 }
 .cover h3 em {
   color: #e3cfaa;
@@ -23,21 +23,44 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border: 1px solid #d9c49b;
-  background: var(--ivory);
-  color: var(--navy);
-  padding: 12px 16px;
-  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid #d9c49b;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivory);
+  padding: 8px 0;
+  min-height: 50px;
   width: 100%;
-  max-width: 330px;
+  max-width: 300px;
   font-size: 12px;
   text-align: left;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
-.open:hover {
-  background: var(--champagne);
+.open > span:last-child {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border: 1px solid #d9c49b80;
+  border-radius: 50%;
+  transition:
+    transform var(--motion-fast) var(--ease-editorial),
+    background-color var(--motion-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .open:hover {
+    color: #efd4a3;
+    border-color: #efd4a3;
+  }
+  .open:hover > span:last-child {
+    transform: translate(2px, -2px);
+    background: #ffffff12;
+  }
 }
 .open:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid #efd4a3;
   outline-offset: 4px;
 }
 .open[aria-disabled='true'] {
@@ -58,18 +81,32 @@
 }
 @media (max-width: 900px) {
   .cover {
-    padding: 48px 18px 18px;
+    padding: 36px 18px 18px;
+    background: linear-gradient(transparent, #0b1f3ae0 36px, #0b1f3af0);
   }
   .cover h3 {
-    font-size: 29px;
+    font-size: 28px;
+  }
+}
+@media (max-width: 639px) {
+  .cover {
+    padding: 32px 18px 16px;
+    background: linear-gradient(transparent, #0b1f3ae0 32px, #0b1f3af0);
+  }
+  .eyebrow {
+    display: none;
+  }
+  .cover h3 {
+    font-size: 27px;
+    margin: 0 0 8px;
   }
 }
 @media (max-width: 359px) {
   .open {
     font-size: 11px;
-    padding-inline: 12px;
+    gap: 8px;
   }
   .cover h3 {
-    font-size: 27px;
+    font-size: 26px;
   }
 }

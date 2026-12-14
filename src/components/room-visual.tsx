@@ -4,6 +4,8 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { RoomImage } from '@/lib/rooms';
 
 const featureSizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1199px) 48vw, 630px';
+const heroSizes =
+  '(max-width: 359px) calc(100vw - 32px), (max-width: 639px) calc(100vw - 40px), (max-width: 1199px) calc((100vw - 100px) * 0.52), (max-width: 1392px) calc((100vw - 176px) * 0.52), 633px';
 const gallerySizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1392px) 48vw, 628px';
 const smallGallerySizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1392px) 24vw, 302px';
 
@@ -27,6 +29,7 @@ export function RoomVisual({
     const preload = priority && !gallery;
     return (
       <figure
+        data-reveal={priority ? undefined : 'photo'}
         className={`room-photo${compact ? ' room-photo--card' : ''}${gallery ? ' room-photo--gallery' : ''}`}
         style={{ '--photo-ratio': `${photo.width} / ${photo.height}` } as CSSProperties}
       >
@@ -35,8 +38,17 @@ export function RoomVisual({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes={gallery ? (small ? smallGallerySizes : gallerySizes) : featureSizes}
+            sizes={
+              gallery
+                ? small
+                  ? smallGallerySizes
+                  : gallerySizes
+                : priority
+                  ? heroSizes
+                  : featureSizes
+            }
             preload={preload}
+            fetchPriority={preload ? 'high' : undefined}
             loading={preload ? undefined : 'lazy'}
             className="room-photo-image"
             style={{ objectPosition: photo.objectPosition || '50% 50%' }}

@@ -60,6 +60,9 @@
   letter-spacing: -0.025em;
 }
 .close {
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
   border: 1px solid #ffffff45;
   color: var(--ivory);
   background: transparent;
@@ -149,6 +152,7 @@
   box-shadow: 0 2px 12px #0004;
 }
 .hotspot > span {
+  transition: background-color var(--motion-fast) ease;
   display: grid;
   place-items: center;
   width: 34px;
@@ -213,6 +217,10 @@
   flex-shrink: 0;
 }
 .navigation button {
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
   background: transparent;
   color: var(--ivory);
   min-width: 44px;
@@ -324,6 +332,7 @@
   padding-top: 15px;
 }
 .cta {
+  transition: background-color var(--motion-fast) ease;
   display: flex;
   justify-content: space-between;
   align-items: center;

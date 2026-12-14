@@ -6,7 +6,7 @@ import { navigation } from '@/lib/site';
 import { Button } from './button';
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="OPÉRA Cabinets — Accueil">
+    <Link href="/" className="brand" aria-label="OPÉRA. Cabinets · Lyon — Accueil">
       <span className="brand-name">
         OPÉRA<span className="brand-dot">.</span>
       </span>

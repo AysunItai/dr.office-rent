@@ -77,7 +77,9 @@ test('only the featured room image is preloaded; gallery images are lazy and hav
       .filter((tag) => tag.includes('rel="preload"') && tag.includes('as="image"'));
     assert.equal(imagePreloads.length, 1, path);
     assert.ok(imagePreloads[0].includes('img1.jpeg'));
+    assert.match(imagePreloads[0], /fetchpriority="high"/i);
     const images = [...source.matchAll(/<img\b[^>]+>/g)].map((m) => m[0]);
+    assert.equal(images.filter((tag) => /fetchpriority="high"/i.test(tag)).length, 1, path);
     assert.equal(images.length, path === '/' ? 7 : 6, path);
     assert.equal(
       images.filter((tag) => tag.includes('loading="lazy"')).length,

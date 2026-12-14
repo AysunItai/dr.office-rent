@@ -18,7 +18,7 @@ export function SectionHeading({
   light?: boolean;
 }) {
   return (
-    <div className={`section-heading ${light ? 'light' : ''}`}>
+    <div className={`section-heading ${light ? 'light' : ''}`} data-reveal="heading">
       <span className="eyebrow">
         <span className="small-rule" />
         {eyebrow}
@@ -83,7 +83,12 @@ export function EquipmentList({
       {room.equipment
         .filter((item) => !supporting || item.id !== 'ultrasound')
         .map((item, index) => (
-          <article className="equipment-item" key={item.id}>
+          <article
+            className="equipment-item"
+            key={item.id}
+            data-reveal="content"
+            data-reveal-delay={index % 3}
+          >
             <div className="equipment-top">
               <span className="equipment-label">À DISPOSITION</span>
               <span>0{index + 1}</span>
@@ -231,7 +236,7 @@ export function Pricing({ room = featuredRoom }: { room?: Room }) {
           text="Un cabinet d’échographie équipé, proposé à la location à la journée, avec ménage et consommables inclus."
         />
         <div className="price-panel">
-          <div className="price-heading">
+          <div className="price-heading" data-reveal="content">
             <span className="eyebrow">LE CABINET ÉQUIPÉ</span>
             <span>{room.surfaceM2} m²</span>
           </div>
@@ -412,7 +417,7 @@ export function InquiryCTA() {
       <div className="container cta-grid">
         <div>
           <span className="eyebrow">FAISONS CONNAISSANCE</span>
-          <h2>
+          <h2 data-reveal="heading">
             Votre prochain cabinet
             <br />
             <em>commence par un échange.</em>

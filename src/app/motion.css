@@ -1,0 +1,92 @@
+:root {
+  --motion-fast: 180ms;
+  --motion-reveal: 520ms;
+  --motion-stagger: 65ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rule-reveal {
+  from {
+    transform: scaleX(0.4);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state='entering'] {
+    animation: editorial-reveal var(--motion-reveal) var(--ease-editorial) both;
+  }
+  [data-reveal-delay='1'] {
+    animation-delay: var(--motion-stagger);
+  }
+  [data-reveal-delay='2'] {
+    animation-delay: calc(var(--motion-stagger) * 2);
+  }
+  [data-reveal-state='entering'] .small-rule {
+    transform-origin: left;
+    animation: rule-reveal var(--motion-reveal) var(--ease-editorial) both;
+  }
+  [data-reveal-state='entering']:focus-within {
+    animation: none;
+  }
+}
+.button,
+.desktop-nav a {
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+.button .icon {
+  transition: transform var(--motion-fast) var(--ease-editorial);
+}
+.desktop-nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-fast) var(--ease-editorial);
+}
+.desktop-nav a[aria-current]::after,
+.desktop-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.button:focus-visible {
+  outline-color: var(--navy);
+}
+.equipment-section .button:focus-visible {
+  outline-color: #efd4a3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover .icon {
+    transform: translateX(3px);
+  }
+  .desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .button .icon,
+  .desktop-nav a::after {
+    transition: none;
+  }
+}
