@@ -189,15 +189,14 @@ export function InquiryForm({
             {error('email')}
           </div>
           <div className="field">
-            <label htmlFor="phone">
-              Téléphone <span>(facultatif)</span>
-            </label>
+            <label htmlFor="phone">Téléphone *</label>
             <input
               id="phone"
               name="phone"
               type="tel"
               autoComplete="tel"
               maxLength={30}
+              required
               {...errorProps('phone')}
             />
             {error('phone')}
@@ -253,15 +252,14 @@ export function InquiryForm({
             {error('desiredDays')}
           </div>
           <div className="field field-wide">
-            <label htmlFor="message">
-              Votre projet <span>(facultatif)</span>
-            </label>
+            <label htmlFor="message">Votre message *</label>
             <textarea
               id="message"
               name="message"
               rows={5}
               placeholder="Précisez votre pratique, vos besoins ou vos questions…"
               maxLength={3000}
+              required
               {...errorProps('message')}
               aria-describedby={`message-help${errors.message ? ' message-error' : ''}`}
             />

@@ -3,21 +3,22 @@ import Image from 'next/image';
 import { useState, type CSSProperties } from 'react';
 import type { RoomImage } from '@/lib/rooms';
 
-const featureSizes =
-  '(max-width: 359px) calc(100vw - 32px), (max-width: 639px) calc(100vw - 40px), (max-width: 1199px) calc((100vw - 112px) / 2), (max-width: 1392px) calc((100vw - 164px) / 2), 630px';
-const gallerySizes =
-  '(max-width: 359px) calc(100vw - 32px), (max-width: 639px) calc(100vw - 40px), (max-width: 1199px) calc((100vw - 96px) * 0.535), (max-width: 1392px) calc((100vw - 136px) * 0.535), 672px';
+const featureSizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1199px) 48vw, 630px';
+const gallerySizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1392px) 48vw, 628px';
+const smallGallerySizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1392px) 24vw, 302px';
 
 export function RoomVisual({
   photo,
   priority = false,
   compact = false,
   gallery = false,
+  small = false,
 }: {
   photo?: RoomImage;
   priority?: boolean;
   compact?: boolean;
   gallery?: boolean;
+  small?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   if (photo && !failed) {
@@ -32,7 +33,7 @@ export function RoomVisual({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes={gallery ? gallerySizes : featureSizes}
+            sizes={gallery ? (small ? smallGallerySizes : gallerySizes) : featureSizes}
             preload={preload}
             loading={preload ? undefined : 'lazy'}
             className="room-photo-image"
@@ -51,7 +52,7 @@ export function RoomVisual({
     <div
       className={`room-visual ${compact ? 'compact' : ''}`}
       role="img"
-      aria-label="Présentation typographique du cabinet. Photographies à venir."
+      aria-label="La photographie du cabinet n’a pas pu être affichée."
     >
       <div className="visual-top">
         <span>LE CABINET</span>
@@ -72,7 +73,7 @@ export function RoomVisual({
       </div>
       <div className="visual-bottom">
         <span>9 rue du Président Édouard Herriot</span>
-        <span>Photographies à venir</span>
+        <span>Photographie indisponible</span>
       </div>
     </div>
   );

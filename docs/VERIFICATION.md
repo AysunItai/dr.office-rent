@@ -1,74 +1,60 @@
-# Verification record
+# Redesign verification — 14 December 2026
 
-The initial implementation checks below were executed on 13 December 2026 using Node 22.21.0. The photograph-integration update is recorded at the end of this document.
+The existing application was refined in `dr-soldea-rent`. No work was performed in the patient website, no credentials were copied, and nothing was committed, pushed or deployed.
 
-| Check                                       | Result                                                                                 |
-| ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Dependency installation                     | Passed using locally cached packages; lockfile generated                               |
-| `npm run build`                             | Passed, Next.js 16.4.3 with webpack; 14 static generation tasks completed              |
-| `npm run lint`                              | Passed with zero warnings after correcting the PostCSS export                          |
-| `npm run typecheck`                         | Passed                                                                                 |
-| `npm test`                                  | 16 tests passed                                                                        |
-| `npm run test:built`                        | 5 generated-production-output tests passed                                             |
-| `npm run test:e2e`                          | Attempted; blocked before tests ran: local server bind denied (`EPERM 127.0.0.1:3100`) |
-| Direct headless Chrome check                | Attempted as an alternative; browser process was blocked/aborted by the environment    |
-| `npm run check:launch`                      | Correctly reports not ready: missing client/configuration inputs                       |
-| Real Resend delivery                        | Not attempted; no credentials or recipient supplied                                    |
-| Live distributed limiter                    | Not provisioned; behavior tested with mocked REST responses                            |
-| Lighthouse / real browser responsive review | Not executed; requires a working browser and local server                              |
-| Online dependency/security audit            | Not executed; shell npm network/DNS unavailable                                        |
+## Implemented result
 
-## Tests that ran
+- Photography-led split hero with the real examination room, concise professional French, 20 m², Samsung V8 (2026), 150 € HT/day and a direct inquiry CTA.
+- Four-photo editorial gallery with original aspect ratios, descriptive captions and alt text; no carousel or stock clinic photography.
+- Navy equipment presentation: Samsung V8 (2026), endovaginal/endocavitary and volumetric probes, furniture, computer, ultrasound printer, Imonecho, Medifile connection and Carte Vitale reader.
+- Turnkey pricing with cleaning and consumables included, “Location clé en main”, “Sans frais cachés” and detailed terms available on request. Availability remains on request.
+- Updated room detail, equipment, conditions, contact and FAQ copy. No superseded equipment-photo disclaimer remains in the application.
+- Server-side Resend destination defaults to `cabinett.gynecologielyon@gmail.com`. New environment names `RESEND_FROM_EMAIL` and `RENTAL_INQUIRY_TO_EMAIL` take precedence over supported legacy names. API keys remain server-side.
+- Phone and message are required, with matching server/client validation and privacy disclosure. Loading, error preservation, success, honeypot, timing, rate limits and idempotency are retained. A development-only localhost/127.0.0.1 normalization issue was corrected without broadening production origin checks.
+- Metadata describes the confirmed inclusions. The social image uses the real room photo. Room Service JSON-LD includes actual photo URLs when a canonical origin is configured. SSR, sitemap, robots and consent-gated analytics remain intact.
+- Next.js and eslint-config-next upgraded from 16.4.3 to 16.5.1 after a verified npm advisory. Compatible development dependencies were updated via `npm audit fix`.
 
-The 16 unit and route tests cover:
+## Checks
 
-- The sole confirmed room, its size/equipment/status and empty authentic-photo collection.
-- French untaxed daily price formatting.
-- Valid/invalid inquiry fields, consent, optional fields, other profession, length limits and header injection.
-- Local limiter count/expiry and pseudonymous keys.
-- Canonical validation, metadata, sitemap and robots in unconfigured, approved and preview contexts.
-- Plain-text email and stable idempotency across duplicate content in different submissions.
-- Provider acceptance only with a returned ID; no false success on missing IDs or errors.
-- Same-origin enforcement, request type/size, invalid form, honeypot, timing and unknown-room rejection.
-- Disabled and development modes; production cannot enable the no-send development flow.
-- Production endpoint behavior for success, provider rejection/timeout, rate-limit rejection and limiter outage. All external network responses are mocked; no personal information was transmitted.
+All commands use Node 22.21.0; the shell's default Node 18 is unsupported by this project.
 
-The 5 build-output tests read the actual generated HTML and metadata files:
+| Check                       | Result                                                        |
+| --------------------------- | ------------------------------------------------------------- |
+| `npm run typecheck`         | Passed                                                        |
+| `npm run lint`              | Passed                                                        |
+| `npm test`                  | 20 passed                                                     |
+| `npm run build`             | Passed, Next.js 16.5.1, 14 static generation tasks            |
+| `npm run test:built`        | 6 passed                                                      |
+| `npm run test:e2e`          | 19 passed in local Chrome                                     |
+| `npm audit fix` final audit | 0 known vulnerabilities reported                              |
+| `git diff --check`          | Passed                                                        |
+| `npm run check:launch`      | Correctly reports missing production configuration; see below |
 
-- Seven static public pages have French language, one H1, distinct titles and descriptions. Contact is dynamically rendered and is covered by TypeScript and the browser suite rather than this static check.
-- No unconfigured canonical, provisional domain, or localhost image URL is published.
-- Rendered internal links and page anchors point to implemented destinations.
-- Homepage and room detail contain the confirmed offer and honest photo fallback, without invented image elements.
-- Default robots disallows indexing and sitemap does not contain speculative URLs.
+Browser coverage includes all eight public routes at 320, 375, 390, 768, 1024 and 1440 px; no horizontal overflow or clipped inquiry controls. Tests cover mobile menu, Escape/focus restoration, room links, visit intent, keyboard FAQ, first-error focus, required profession detail, real development validation without email, mocked provider failure/acceptance, duplicate-submit lock, actual optimized image loading, lazy gallery images, reserved image frames and image-error fallback. Normal browsing makes no third-party requests and writes no cookies or browser storage.
 
-## Browser checks provided but not verified here
+Local screenshots: `test-results/home-photos-{320,375,390,768,1024,1440}.png`. Secondary-page captures use `test-results/page-<route>-{390,1440}.png`. These artifacts are intentionally ignored by Git. Gallery originals and all six supplied assets were visually inspected; selection/crop decisions are documented in ASSETS.md. The generated 1200 × 630 social image was also inspected.
 
-The Playwright suite covers all eight routes at **320, 375, 390, 768, 1024 and 1440 px**, horizontal overflow and clipped controls, mobile menu keyboard behavior, FAQ, visit intent, form validation/focus, other profession, development no-send behavior, provider-error recovery, mocked success, duplicate prevention and absence of third-party requests/cookies/storage. Browser success is mocked, not evidence of real provider delivery.
+The live Vercel preview could not be read by the available web fetcher. Verification was performed against the local implementation. Browser success/failure email scenarios are mocked, and server tests mock the Resend API. **No real email has been sent or received in this work.** An acceptance ID is required for UI success; it does not establish inbox delivery. No Lighthouse score or manual screen-reader certification is claimed.
 
-Run `npm run test:e2e` in an environment allowing a local server and Chrome before sign-off. Review screenshots/crops with authentic photographs after they are inserted. No Lighthouse score or WCAG conformance certification is claimed.
+## Remaining production configuration
 
-## Build adjustment
+The local configuration is incomplete; production email remains honestly disabled:
 
-The initial default Turbopack build failed because its CSS worker attempted to bind a local port, prohibited by this sandbox. `next build --webpack` is supported by the selected Next.js release and compiled successfully, so it is the project's documented build command. The initial `tsx` CLI test invocation also hit its IPC socket restriction; the test script now uses Node's supported `--import tsx --test` invocation and passes without that socket.
+1. Dedicated `RESEND_API_KEY` and verified sender `RESEND_FROM_EMAIL`; confirm sender-domain verification in Resend.
+2. `RATE_LIMIT_REDIS_REST_URL`, `RATE_LIMIT_REDIS_REST_TOKEN`, dedicated `RATE_LIMIT_SALT` of at least 32 characters.
+3. Approved canonical HTTPS origin in `SITE_URL`.
+4. Legal fields: `LEGAL_ENTITY`, `LEGAL_REGISTRATION`, `LEGAL_ADDRESS`, `LEGAL_CONTACT_EMAIL`, `LEGAL_CONTACT_PHONE`, `LEGAL_PUBLICATION_DIRECTOR`, `LEGAL_HOST_DETAILS`, `PRIVACY_RETENTION`, `PRIVACY_PROCESSORS`. Approve rendered disclosures and set `LEGAL_READY=true`.
+5. Set `INQUIRY_MODE=live` after configuration. Conduct an authorized real send and verify acceptance, actual receipt and reply-to.
+6. Enable `SITE_INDEXABLE=true` for the approved public launch, rebuild static metadata, and obtain deployment approval.
 
-The initial automatic Next.js social-image file convention generated a localhost fallback without `SITE_URL`. It was replaced by an explicit `/social-image` route referenced only after a canonical origin is supplied. The final build has no metadataBase warning, and the generated HTML checks verify the correction.
+The recipient is already confirmed and defaults correctly; `RENTAL_INQUIRY_TO_EMAIL` is an optional override. The unused product illustrations are not a launch blocker. Detailed rental dates/hours and terms remain matters for direct inquiry, not invented website promises.
 
-## Release limitations
+## Files changed
 
-Real photos, final legal/privacy data, approved domain, new email credentials/recipient and shared production rate limiter configuration remain outstanding. `check:launch` intentionally fails until those are completed. The local `.env.local` contains only nonsecret development settings. Production inquiries and public indexing remain disabled. See DEPLOYMENT.md for the complete checklist.
-
-## Photograph integration update
-
-Four user-supplied files were visually inspected and their actual dimensions, formats, checksums and metadata presence examined. Three are integrated; `hero1.webp` is excluded because it shows a different consultation-room setup. The depicted Voluson is explicitly distinguished from the Samsung V8 in the confirmed offer. See ASSETS.md for the image inventory and the outstanding room/address clarification.
-
-Executed after integration:
-
-- `npm run build`: passed; production pages generated with real image markup.
-- `npm test`: 18 tests passed, including actual file dimensions, distinct assets and truthful equipment labels.
-- `npm run test:built`: 6 tests passed. The homepage and room page each contain exactly one image preload for `clinic2.jpeg`, three lazy gallery images, responsive `sizes`/`srcset`, and optimized image URLs.
-- `npm run lint`: passed.
-- `npm run typecheck`: passed.
-- Browser execution was attempted and blocked by `EPERM` when binding `127.0.0.1:3100`. The 320, 375, 390, 768 and 1440 px image checks are prepared, including loading, pre-download frame reservation, caption/CTA visibility, gallery ratios, overflow, failure fallback and screenshots, but are not reported as passed.
-- No Lighthouse/performance score or visual crop verification is claimed. Source images were not altered. The patient-site Git working tree remains clean.
-
-The original Next.js 16.4.3 dependency is unchanged in this image task; the previously identified security upgrade remains a separate unresolved launch blocker.
+- Visual/content: `src/app/page.tsx`, `src/app/globals.css`, `src/components/sections.tsx`, `src/components/room-visual.tsx`, `src/lib/rooms.ts`.
+- Routes and metadata: `src/app/cabinets/[slug]/page.tsx`, `src/app/equipements/page.tsx`, `src/app/conditions/page.tsx`, `src/app/contact/page.tsx`, `src/app/layout.tsx`, `src/app/social-image/route.tsx`, `src/app/politique-de-confidentialite/page.tsx`.
+- Inquiry: `src/components/inquiry-form.tsx`, `src/lib/inquiry-schema.ts`, `src/lib/inquiry-config.ts`, `src/lib/inquiry-email.ts`, `src/app/api/inquiry/route.ts`, `.env.example`, `scripts/check-launch.mjs`.
+- Dependencies/config: `package.json`, `package-lock.json`, `next.config.ts`. Next.js generated its standard `AGENTS.md` during development; no agent delegation was used.
+- Regression checks: `tests/core.test.ts`, `tests/photos.test.ts`, `tests/build-output.test.mjs`, `tests/e2e/site.spec.ts`.
+- Documentation: `README.md`, `docs/ASSETS.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/VERIFICATION.md`.
+- User-provided asset replacement is preserved: four original JPEGs are used; two product PNGs remain unmodified and unused. Previously deleted assets were not recreated.

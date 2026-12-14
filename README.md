@@ -1,6 +1,6 @@
 # OPÉRA · Cabinets
 
-Standalone French rental website for Dr Alexandra Soldea, built inside `dr-soldea-rent`. This is separate from the existing patient-facing website. One confirmed 20 m² ultrasound room in Lyon 1er, Samsung V8 (2026), **150 € HT / jour**, availability on request.
+Standalone French rental website for Dr Alexandra Soldea, built inside `dr-soldea-rent`. This is separate from the existing patient-facing website. One confirmed 20 m² ultrasound room in Lyon 1er, Samsung V8 (2026), **150 € HT / jour**, cleaning and consumables included, availability on request.
 
 ## Run locally
 
@@ -48,8 +48,8 @@ Eight French public pages, a typed extensible room configuration, custom respons
 | `SITE_INDEXABLE`                                      | Explicit public indexing opt-in; default false                        |
 | `INQUIRY_MODE`                                        | `disabled`, `development` (local only), or `live`                     |
 | `RESEND_API_KEY`                                      | Dedicated new-project email key, server only                          |
-| `INQUIRY_FROM_EMAIL`                                  | Sender on a domain verified in Resend                                 |
-| `INQUIRY_TO_EMAIL`                                    | Owner-approved rental inquiry recipient                               |
+| `RESEND_FROM_EMAIL`                                   | Sender on a domain verified in Resend                                 |
+| `RENTAL_INQUIRY_TO_EMAIL`                             | Defaults to `cabinett.gynecologielyon@gmail.com`                      |
 | `RATE_LIMIT_REDIS_REST_URL`                           | HTTPS endpoint for shared production abuse counters                   |
 | `RATE_LIMIT_REDIS_REST_TOKEN`                         | Server-side authorization for limiter                                 |
 | `RATE_LIMIT_SALT`                                     | Dedicated secret, at least 32 random characters                       |
@@ -59,7 +59,7 @@ Eight French public pages, a typed extensible room configuration, custom respons
 | `LEGAL_PUBLICATION_DIRECTOR`, `LEGAL_HOST_DETAILS`    | Publisher and actual hosting provider details                         |
 | `PRIVACY_RETENTION`, `PRIVACY_PROCESSORS`             | Approved retention policy, providers, regions and transfer safeguards |
 
-All variables are server-side; none use `NEXT_PUBLIC_`. Never copy production credentials from the patient website. The inquiry mode requires legal fields, recipient and sender configuration before enabling live delivery, and a working shared limiter in production. It fails closed when a dependency is missing.
+All variables are server-side; none use `NEXT_PUBLIC_`. Never copy production credentials from the patient website. Legacy `INQUIRY_FROM_EMAIL` / `INQUIRY_TO_EMAIL` remain supported; the new names take precedence. The inquiry mode requires legal fields and sender configuration before enabling live delivery, and a working shared limiter in production. It fails closed when a dependency is missing.
 
 The rate limiter uses a Redis REST API compatible with Upstash. It is for 15-minute pseudonymous abuse counters only, not a room/lead database. This is justified by serverless concurrency; an in-memory counter would reset across deployments and instances. No account or service has been provisioned. An EU region is preferable, subject to the client's processing review.
 
@@ -69,13 +69,13 @@ Resend is called via its HTTPS API; no email SDK is needed. Successful acceptanc
 
 - No canonical production domain is invented; the suggested domain has not been purchased or configured.
 - Indexing is off, and preview environments remain noindex even if production indexing is enabled.
-- Three user-supplied clinic photographs are integrated. The room image visibly shows a Voluson; its caption distinguishes it from the confirmed Samsung V8 offer. Room/address confirmation and a current Samsung photograph remain outstanding; see docs/ASSETS.md. Legal identity also remains a client input.
+- Four authentic clinic photographs are integrated. Original JPEG names are preserved. The two Samsung product PNGs are not displayed because publication rights have not been confirmed; see docs/ASSETS.md.
 - Price stays HT. No VAT calculation or unconfirmed rental terms.
 - Analytics is inactive. Consent-gated hooks accept event names only. No cookies, external font downloads or embedded maps.
 - No deployment, domain changes, commits or pushes have been made.
 
 ## Dependency verification
 
-The shell had no npm network/DNS access during implementation. Installation uses cached, pinned stable Next.js 16.4.3, React 19.3.1 and Tailwind 4.3.3, with a reproducible lockfile. The current registry versions checked through the web were newer for Next.js and Tailwind. Before deployment, run a network-enabled vulnerability audit and update compatible patches, then rerun the checks. Do not treat an offline install as a security audit.
+The redesign includes an npm security audit and an upgrade from Next.js 16.4.3 to 16.5.1, with matching ESLint configuration. See `docs/VERIFICATION.md` for the final audit and test results. Run checks with Node 22.21 or newer within the supported engines range.
 
-Reference documentation consulted: [Next.js installation](https://nextjs.org/docs/app/getting-started/installation), [Resend email API](https://resend.com/docs/api-reference/emails/send-email), [CNIL information notices](https://www.cnil.fr/fr/passer-laction/rgpd-exemples-de-mentions-dinformation). Legal text is deliberately marked preparatory until the client's particulars are approved.
+The application uses the existing Next.js/TypeScript architecture. No patient-site files or credentials were accessed, and nothing has been pushed or deployed.

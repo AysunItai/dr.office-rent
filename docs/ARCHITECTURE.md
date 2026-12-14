@@ -16,7 +16,7 @@ This folder is a standalone rental website. Keep it in a separate repository and
 | `/politique-de-confidentialite`    | Privacy disclosure, processing, retention and rights                                     |
 | `/api/inquiry`                     | POST only, same-origin validated email inquiry                                           |
 | `/sitemap.xml`, `/robots.txt`      | Conditional indexing; disabled before launch                                             |
-| `/social-image`                    | Locally generated social image without fabricated photography                            |
+| `/social-image`                    | Locally generated social image using the real room photograph                            |
 
 ## Structure
 
@@ -43,7 +43,7 @@ src/
     rate-limit.ts     Shared production limiter; bounded local fallback
     analytics.ts      No-op until consent; event names only
     legal.ts          Confirmed legal information and readiness check
-public/images/        User-supplied clinic photos; three used, one excluded
+public/images/        Four authentic clinic JPEGs used; two product PNGs not displayed
 scripts/              Launch readiness check
 tests/                Unit/route tests and Playwright flows
 ```
@@ -52,7 +52,7 @@ Most content uses server components. Only navigation, interactive form, photo er
 
 ## Room configuration
 
-`Room` includes identity, slug, copy, size, untaxed price, currency, equipment, photos, address, eligible professions, daily frequency and status. Current status is `on-request`. Do not switch to `available` without explicit confirmation. `unavailable` rooms are excluded from listings and static route generation.
+`Room` includes identity, slug, copy, size, untaxed price, currency, equipment, included services, photos, address, eligible professions, daily frequency and status. Current status is `on-request`. Do not switch to `available` without explicit confirmation. `unavailable` rooms are excluded from listings and static route generation.
 
 Add future rooms to the configuration and customize their equipment and eligibility. Listing, static detail routes and sitemap derive from the data. A later database migration can replace this source without a speculative service layer. Before adding a different kind of room, generalize the ultrasound-specific facts/metadata and address components; the current UI intentionally expresses the only confirmed offer. Do not fabricate future inventory.
 

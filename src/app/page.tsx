@@ -2,7 +2,7 @@ import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { RoomVisual } from '@/components/room-visual';
 import {
-  EquipmentList,
+  EquipmentShowcase,
   Facts,
   FAQ,
   Gallery,
@@ -10,13 +10,12 @@ import {
   LocationPanel,
   Pricing,
   Eligibility,
-  SectionHeading,
 } from '@/components/sections';
 import { featuredRoom, roomHref } from '@/lib/rooms';
 import { getSiteUrl, pageMetadata } from '@/lib/site';
 export const metadata = pageMetadata(
   'Location de cabinet d’échographie à Lyon',
-  'Louez un cabinet d’échographie de 20 m² à Lyon 1er. Samsung V8 (2026), mobilier, ordinateur et imprimante. 150 € HT / jour. Disponibilités sur demande.',
+  'Louez un cabinet d’échographie de 20 m² à Lyon 1er. Samsung V8 (2026), ménage et consommables inclus. 150 € HT / jour. Disponibilités sur demande.',
   '/',
 );
 export default function Home() {
@@ -43,20 +42,22 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow">
             <span className="small-rule" />
-            CABINET ÉQUIPÉ · LYON 1<sup>ER</sup>
+            LOCATION DE CABINET D’ÉCHOGRAPHIE · LYON 1ER
           </div>
           <h1>
-            Louez un cabinet
-            <br className="desktop-break" /> d’échographie
+            Votre cabinet d’échographie équipé,
             <br />
-            <em>équipé à Lyon.</em>
+            <em>au cœur de Lyon.</em>
           </h1>
           <p className="hero-description">
-            Un espace de consultation de 20 m², équipé d’un échographe Samsung V8, à louer à la
-            journée pour les professionnels de santé concernés.
+            Un espace de 20 m² entièrement équipé, avec échographe Samsung V8, à louer à la journée
+            pour médecins et sages-femmes échographistes.
           </p>
           <div className="hero-offer" aria-label="Surface, équipement et tarif de location">
-            <p className="hero-specs">20 m² · Samsung V8 (2026)</p>
+            <p className="hero-specs">
+              <span>20 m²</span>
+              <span>Samsung V8 · 2026</span>
+            </p>
             <p className="hero-rate">
               <strong>150 €</strong>
               <span>HT / jour</span>
@@ -64,7 +65,7 @@ export default function Home() {
           </div>
           <div className="hero-actions">
             <Button href="/contact" event="contact_click">
-              Demander une disponibilité
+              Demander les disponibilités
             </Button>
             <Button href={roomHref(featuredRoom)} variant="text">
               Découvrir le cabinet
@@ -72,7 +73,7 @@ export default function Home() {
           </div>
           <div className="hero-footnote">
             <span className="status-dot" />
-            {featuredRoom.availabilityDescription}
+            Location clé en main · Ménage et consommables inclus
           </div>
         </div>
         <div className="hero-visual">
@@ -89,62 +90,8 @@ export default function Home() {
       <div className="container">
         <Facts />
       </div>
-      <section className="section container introduction">
-        <SectionHeading
-          eyebrow="LE LIEU, AU SERVICE DE VOTRE PRATIQUE"
-          title={
-            <>
-              Un cabinet équipé.
-              <br />
-              Une adresse lyonnaise.
-              <br />
-              <em>Votre activité.</em>
-            </>
-          }
-        />
-        <div className="intro-copy">
-          <p className="lead">
-            Exercez votre activité d’échographie dans un espace dédié, au sein du Centre
-            d’Échographie de la Femme OPÉRA.
-          </p>
-          <p>
-            Proposé par le Dr Alexandra Soldea, ce cabinet de 20 m² réunit un échographe Samsung V8,
-            du mobilier, un ordinateur et une imprimante d’échographie.
-          </p>
-          <p>
-            Vous êtes médecin pratiquant l’échographie ou sage-femme formée à l’échographie ?
-            Échangeons sur votre projet et les journées souhaitées.
-          </p>
-          <Button href={roomHref(featuredRoom)} variant="text">
-            Explorer le cabinet
-          </Button>
-        </div>
-      </section>
-      <section className="equipment-section">
-        <div className="container">
-          <div className="section-head-row">
-            <SectionHeading
-              eyebrow="L’ESSENTIEL EST SUR PLACE"
-              title={
-                <>
-                  Un équipement pour
-                  <br />
-                  <em>votre pratique d’échographie.</em>
-                </>
-              }
-            />
-            <Button href="/equipements" variant="text">
-              Voir l’équipement
-            </Button>
-          </div>
-          <EquipmentList />
-          <p className="equipment-note">
-            Sondes, options et logiciels : la configuration installée est à confirmer avec le
-            centre.
-          </p>
-        </div>
-      </section>
       <Gallery />
+      <EquipmentShowcase />
       <Pricing />
       <Eligibility />
       <LocationPanel />

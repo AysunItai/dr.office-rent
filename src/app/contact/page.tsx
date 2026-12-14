@@ -43,7 +43,7 @@ export default async function ContactPage({
           <p>
             {room.surfaceM2} m² · Samsung V8 (2026)
             <br />
-            Location à la journée
+            Ménage et consommables inclus
           </p>
           <p className="aside-price">
             {room.pricePerDayExTax} € <span>HT / jour</span>

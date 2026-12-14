@@ -26,9 +26,10 @@ export const inquirySchema = z
     phone: z
       .string()
       .trim()
+      .min(8, 'Saisissez votre numéro de téléphone.')
       .max(30)
       .refine(
-        (v) => !v || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8),
+        (v) => /^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8,
         'Saisissez un numéro de téléphone valide.',
       ),
     profession: z.enum(professions, { error: 'Sélectionnez votre profession.' }),
@@ -37,6 +38,7 @@ export const inquirySchema = z
     message: z
       .string()
       .trim()
+      .min(10, 'Décrivez votre projet en au moins 10 caractères.')
       .max(3000, 'Votre message doit contenir au maximum 3 000 caractères.')
       .refine(
         (v) => !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v),

@@ -7,6 +7,7 @@ import { localRateLimit, anonymousKey } from '../src/lib/rate-limit';
 import { inquiryEmailText, sendInquiryEmail } from '../src/lib/inquiry-email';
 import sitemap from '../src/app/sitemap';
 import robots from '../src/app/robots';
+import { inquiryMailConfig } from '../src/lib/inquiry-config';
 import { POST } from '../src/app/api/inquiry/route';
 const valid = {
   fullName: 'Camille Exemple',
@@ -52,12 +53,12 @@ test('only the confirmed room is listed with supplied photos and no invented ava
   assert.equal(featuredRoom.status, 'on-request');
   assert.deepEqual(
     featuredRoom.images.map((image) => image.src),
-    ['/images/clinic2.jpeg', '/images/clinic1.jpeg', '/images/hero2.webp'],
+    ['/images/img1.jpeg', '/images/img2.jpeg', '/images/img3.jpeg', '/images/img4.jpeg'],
   );
-  assert.match(featuredRoom.images[0].note || '', /photographié est un Voluson/);
+  assert.deepEqual(featuredRoom.includedServices, ['Ménage inclus', 'Consommables inclus']);
   assert.deepEqual(
     featuredRoom.equipment.map((e) => e.id),
-    ['ultrasound', 'furniture', 'computer', 'printer'],
+    ['ultrasound', 'furniture', 'computer', 'printer', 'imonecho', 'medifile', 'vitale'],
   );
   assert.equal(new Set(rooms.map((r) => r.slug)).size, rooms.length);
 });
@@ -65,9 +66,9 @@ test('French price stays HT, without a calculated tax-inclusive amount', () => {
   assert.match(formatPrice(150), /^150\s€ HT \/ jour$/);
   assert.ok(!formatPrice(150).includes('TTC'));
 });
-test('validation accepts a qualified inquiry and optional blank fields', () => {
+test('validation accepts a complete professional inquiry', () => {
   assert.ok(inquirySchema.safeParse(valid).success);
-  assert.ok(inquirySchema.safeParse({ ...valid, phone: '', message: '' }).success);
+  assert.equal(inquirySchema.safeParse({ ...valid, phone: '', message: '' }).success, false);
 });
 test('validation rejects missing consent, invalid email, header injection, oversized and missing fields', () => {
   for (const invalid of [
@@ -76,6 +77,9 @@ test('validation rejects missing consent, invalid email, header injection, overs
     { fullName: 'x' },
     { desiredDays: '' },
     { phone: 'hello' },
+    { phone: '' },
+    { message: '' },
+    { message: '   ' },
     { profession: 'Dentiste' },
     { fullName: 'Name\r\nBcc: example@test.test' },
     { message: 'x'.repeat(3001) },
@@ -289,4 +293,33 @@ test('production cannot enable development-only fake delivery', async () => {
       assert.equal((await response.json()).status, undefined);
     },
   );
+});
+
+test('rental email uses the confirmed recipient by default and honors configured addresses', async () => {
+  await withEnv(
+    {
+      RENTAL_INQUIRY_TO_EMAIL: undefined,
+      INQUIRY_TO_EMAIL: undefined,
+      RESEND_FROM_EMAIL: 'sender@example.test',
+    },
+    () => {
+      assert.equal(inquiryMailConfig().to, 'cabinett.gynecologielyon@gmail.com');
+      assert.equal(inquiryMailConfig().from, 'sender@example.test');
+      process.env.RENTAL_INQUIRY_TO_EMAIL = 'rental@example.test';
+      assert.equal(inquiryMailConfig().to, 'rental@example.test');
+      process.env.INQUIRY_TO_EMAIL = 'legacy@example.test';
+      assert.equal(inquiryMailConfig().to, 'rental@example.test');
+    },
+  );
+});
+
+test('development loopback aliases work but different ports and production loopback origins do not', async () => {
+  await withEnv({ NODE_ENV: 'test', INQUIRY_MODE: 'disabled' }, async () => {
+    assert.equal((await POST(request(valid, { origin: 'http://127.0.0.1:3100' }))).status, 503);
+    assert.equal((await POST(request(valid, { origin: 'http://127.0.0.1:4100' }))).status, 403);
+    assert.equal((await POST(request(valid, { origin: 'invalid' }))).status, 403);
+  });
+  await withEnv({ NODE_ENV: 'production', SITE_URL: 'https://example.test' }, async () => {
+    assert.equal((await POST(request(valid, { origin: 'http://127.0.0.1:3100' }))).status, 403);
+  });
 });

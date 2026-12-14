@@ -2375,3 +2375,585 @@ p + p {
     display: none;
   }
 }
+
+/* Photography-led editorial composition, using the clinic's original photographs. */
+:root {
+  --charcoal: #252b32;
+}
+.hero {
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: 38px 42px;
+}
+.hero h1 {
+  font-size: clamp(42px, 4.45vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -0.048em;
+  max-width: 590px;
+}
+.hero h1 em {
+  color: #796244;
+}
+.hero-description {
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 450px;
+}
+.hero-copy > .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+.hero-copy > .eyebrow .small-rule {
+  width: 20px;
+}
+.hero-offer {
+  margin-top: 27px;
+}
+.hero-rate strong {
+  font-size: 42px;
+}
+.hero-specs {
+  max-width: 150px;
+}
+.hero-actions {
+  gap: 12px 24px;
+  margin-top: 25px;
+}
+.hero-actions .button {
+  font-size: 12px;
+}
+.hero .hero-footnote {
+  margin-top: 22px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.status-dot {
+  background: var(--gold);
+}
+.hero .room-photo-frame {
+  aspect-ratio: 0.94;
+}
+.room-photo {
+  border: 0;
+  background: transparent;
+}
+.room-photo figcaption {
+  border: 0;
+  padding: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero .room-photo figcaption {
+  display: none;
+}
+.hero-location {
+  font-size: 10px;
+  padding-top: 15px;
+}
+.facts {
+  padding-block: 28px;
+}
+.facts > div {
+  padding-inline: 20px;
+  gap: 14px;
+  align-items: flex-start;
+}
+.facts strong {
+  font-size: 13px;
+  white-space: normal;
+}
+.facts small {
+  line-height: 1.7;
+  font-size: 11px;
+}
+.fact-number {
+  font-size: 10px;
+  color: #806a42;
+  padding-top: 4px;
+}
+.photo-gallery {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+.photo-gallery > :first-child {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+.photo-gallery > :nth-child(2) {
+  grid-column: span 6;
+}
+.photo-gallery > :nth-child(n + 3) {
+  grid-column: span 3;
+}
+.photo-gallery .room-photo-frame {
+  aspect-ratio: var(--photo-ratio);
+}
+.gallery-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 28px;
+}
+.equipment-section {
+  background: var(--navy);
+  color: var(--ivory);
+}
+.equipment-section .section-heading em {
+  color: #d8c5a6;
+}
+.equipment-section .section-heading p {
+  color: #c7ced5;
+  max-width: 600px;
+}
+.equipment-showcase {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: clamp(36px, 7vw, 100px);
+  margin-block: 46px 54px;
+  align-items: center;
+}
+.equipment-showcase .room-photo-frame {
+  aspect-ratio: 1;
+}
+.equipment-showcase .room-photo figcaption {
+  color: #bdc6d0;
+}
+.equipment-showcase-copy {
+  max-width: 480px;
+}
+.equipment-showcase-copy > .eyebrow {
+  color: #d8c5a6;
+}
+.samsung-title {
+  font-family: var(--sans);
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.04em;
+  margin: 22px 0 16px;
+}
+.samsung-title span {
+  font-family: var(--serif);
+  font-size: 1.75em;
+  margin-left: 8px;
+}
+.equipment-year {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  border-block: 1px solid #ffffff40;
+  padding-block: 8px;
+}
+.equipment-showcase-copy > p {
+  font-size: 15px;
+  line-height: 1.85;
+  margin-top: 24px;
+  color: #c7ced5;
+}
+.probe-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 22px;
+  font-size: 13px;
+}
+.probe-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.probe-list .icon {
+  width: 16px;
+  color: #d8c5a6;
+}
+.equipment-section .button-text {
+  color: var(--ivory);
+  border-bottom-color: #c9a24a80;
+}
+.equipment-section .button-text:hover {
+  color: #e4c987;
+}
+.equipment-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 36px;
+}
+.equipment-item,
+.equipment-item:first-child,
+.equipment-item:last-child,
+.equipment-item:nth-child(2),
+.equipment-item:nth-child(3) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 30px;
+}
+.equipment-top {
+  margin-bottom: 14px;
+}
+.equipment-label {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+.equipment-item h3 {
+  max-width: none;
+  font-size: 25px;
+}
+.equipment-item p {
+  font-size: 13px;
+  max-width: 320px;
+}
+.equipment-section .equipment-item,
+.equipment-section .equipment-note {
+  border-color: #ffffff30;
+}
+.equipment-section .equipment-item p,
+.equipment-section .equipment-note {
+  color: #c7ced5;
+}
+.equipment-section .equipment-top span {
+  color: #c9bca5;
+}
+.equipment-note {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.pricing-section {
+  background: var(--champagne);
+  color: var(--navy);
+}
+.pricing-section h2 {
+  max-width: 510px;
+}
+.pricing-section h2 em {
+  color: #796244;
+}
+.pricing-section .section-heading p {
+  color: var(--charcoal);
+}
+.pricing-section .eyebrow {
+  color: #6c5837;
+}
+.pricing-grid {
+  gap: clamp(40px, 8vw, 110px);
+  grid-template-columns: 1fr 1fr;
+}
+.price-panel {
+  border: 0;
+  background: var(--ivory);
+  padding: 38px;
+}
+.price-panel .price,
+.price-panel .price > span {
+  color: var(--navy);
+}
+.price strong {
+  font-size: 80px;
+}
+.price-note,
+.price-panel .small-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+.transparent-price {
+  margin-top: 24px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #6c5837;
+}
+.check-list {
+  border-color: var(--line);
+  margin-top: 20px;
+}
+.check-list li {
+  font-size: 13px;
+}
+.check-list .icon {
+  color: #806a42;
+}
+.price-panel .button {
+  color: var(--ivory);
+  background: var(--navy);
+  font-size: 12px;
+}
+.price-panel .button:hover {
+  background: #233b56;
+}
+.location-section {
+  background: #eeede7;
+}
+.location-photo .room-photo-frame {
+  aspect-ratio: 1.12;
+}
+.location-photo .room-photo-image {
+  object-position: 65% center !important;
+}
+.room-detail-hero > .room-photo .room-photo-frame {
+  aspect-ratio: 0.95;
+}
+.field input,
+.field textarea,
+.field select {
+  font-size: 16px;
+}
+@media (max-width: 1199px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+  .hero {
+    gap: 32px;
+  }
+  .hero-copy > .eyebrow {
+    max-width: 310px;
+  }
+  .hero-rate strong {
+    font-size: 38px;
+  }
+  .hero-offer {
+    gap: 10px;
+  }
+  .hero-location {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 640px) and (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 26px;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+  .hero-description {
+    font-size: 14px;
+  }
+  .hero .room-photo-frame {
+    aspect-ratio: 0.68;
+  }
+  .hero-offer {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hero-specs {
+    max-width: none;
+  }
+  .hero .hero-footnote {
+    font-size: 10px;
+  }
+  .facts {
+    padding: 0;
+  }
+  .equipment-showcase {
+    gap: 32px;
+  }
+  .equipment-showcase .room-photo-frame {
+    aspect-ratio: 0.72;
+  }
+  .equipment-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .price-panel {
+    padding: 24px;
+  }
+  .price {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .price strong {
+    font-size: 60px;
+  }
+  .photo-gallery {
+    gap: 20px 16px;
+  }
+  .photo-gallery > :nth-child(n + 3) {
+    grid-column: span 6;
+  }
+  .photo-gallery > :first-child {
+    grid-row: auto;
+  }
+}
+@media (max-width: 639px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 30px;
+    gap: 25px;
+  }
+  .hero-copy > .eyebrow {
+    font-size: 8px;
+    max-width: none;
+    gap: 9px;
+    letter-spacing: 0.1em;
+  }
+  .hero-copy > .eyebrow .small-rule {
+    width: 15px;
+  }
+  .hero h1 {
+    font-size: clamp(39px, 10.5vw, 57px);
+    margin-top: 22px;
+    line-height: 1.08;
+  }
+  .hero-description {
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 1.75;
+  }
+  .hero-offer {
+    margin-top: 22px;
+    padding-top: 17px;
+  }
+  .hero-specs {
+    font-size: 12px;
+    max-width: 130px;
+  }
+  .hero-rate {
+    gap: 5px;
+  }
+  .hero-rate strong {
+    font-size: 36px;
+  }
+  .hero-rate > span {
+    font-size: 11px;
+  }
+  .hero-actions {
+    margin-top: 22px;
+    gap: 7px;
+  }
+  .hero-actions .button-primary {
+    width: 100%;
+    font-size: 13px;
+  }
+  .hero-actions .button-text {
+    font-size: 12px;
+  }
+  .hero .hero-footnote {
+    margin-top: 16px;
+    font-size: 10px;
+    gap: 7px;
+  }
+  .hero .room-photo-frame {
+    aspect-ratio: 1;
+  }
+  .hero-location {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+  .hero-location > span:last-child {
+    display: none;
+  }
+  .facts {
+    padding: 0;
+  }
+  .facts > div,
+  .facts > div:first-child {
+    padding: 18px 10px;
+    gap: 9px;
+  }
+  .facts strong {
+    font-size: 12px;
+  }
+  .facts small {
+    font-size: 10px;
+  }
+  .fact-number {
+    font-size: 9px;
+  }
+  .photo-gallery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .photo-gallery > :first-child,
+  .photo-gallery > :nth-child(2),
+  .photo-gallery > :nth-child(n + 3) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .room-photo figcaption {
+    font-size: 12px;
+    padding-top: 10px;
+  }
+  .equipment-showcase {
+    grid-template-columns: 1fr;
+    margin-block: 30px;
+    gap: 30px;
+  }
+  .equipment-showcase .room-photo-frame {
+    aspect-ratio: 1;
+  }
+  .equipment-showcase-copy {
+    max-width: none;
+  }
+  .samsung-title {
+    font-size: 38px;
+    margin-top: 12px;
+  }
+  .equipment-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .equipment-item h3 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+  .equipment-item p {
+    font-size: 12px;
+  }
+  .equipment-top {
+    margin-bottom: 12px;
+  }
+  .equipment-label {
+    display: none;
+  }
+  .equipment-note {
+    font-size: 11px;
+  }
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .price-panel {
+    padding: 28px 24px;
+  }
+  .price strong {
+    font-size: 70px;
+  }
+  .price {
+    gap: 12px;
+  }
+  .check-list li {
+    font-size: 12px;
+  }
+  .price-panel .button {
+    padding-inline: 15px;
+    gap: 10px;
+  }
+  .price-panel .small-note {
+    font-size: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .hero h1 {
+    font-size: 37px;
+  }
+  .hero-copy > .eyebrow .small-rule {
+    display: none;
+  }
+  .hero-rate strong {
+    font-size: 32px;
+  }
+  .hero-specs {
+    font-size: 11px;
+    max-width: 112px;
+  }
+  .hero-offer {
+    gap: 8px;
+  }
+  .price-panel {
+    padding-inline: 20px;
+  }
+  .price strong {
+    font-size: 62px;
+  }
+  .equipment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-specs > span {
+  display: block;
+  white-space: nowrap;
+}

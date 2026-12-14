@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 for (const path of ['.env.local', '.env']) if (existsSync(path)) process.loadEnvFile(path);
 const missing = [];
+if (!(process.env.RESEND_FROM_EMAIL?.trim() || process.env.INQUIRY_FROM_EMAIL?.trim()))
+  missing.push('RESEND_FROM_EMAIL (verified sender)');
 const required = [
   'SITE_URL',
   'RESEND_API_KEY',
-  'INQUIRY_FROM_EMAIL',
-  'INQUIRY_TO_EMAIL',
   'RATE_LIMIT_REDIS_REST_URL',
   'RATE_LIMIT_REDIS_REST_TOKEN',
   'RATE_LIMIT_SALT',

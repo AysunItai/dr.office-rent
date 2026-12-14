@@ -8,7 +8,7 @@ export type RoomImage = {
   note?: string;
 };
 export type Equipment = {
-  id: 'ultrasound' | 'furniture' | 'computer' | 'printer';
+  id: 'ultrasound' | 'furniture' | 'computer' | 'printer' | 'imonecho' | 'medifile' | 'vitale';
   title: string;
   description: string;
 };
@@ -22,6 +22,7 @@ export type Room = {
   currency: 'EUR';
   equipment: Equipment[];
   images: RoomImage[];
+  includedServices: string[];
   location: { street: string; postalCode: string; city: string; country: string };
   eligibleProfessions: string[];
   rentalFrequency: 'day';
@@ -34,7 +35,7 @@ export const rooms: Room[] = [
     slug: 'salle-echographie-lyon',
     title: 'Cabinet d’échographie',
     description:
-      'Un espace de consultation de 20 m² au Centre d’Échographie de la Femme OPÉRA, équipé pour la pratique de l’échographie et proposé à la location à la journée.',
+      'Un cabinet d’échographie de 20 m² au cœur de Lyon, avec Samsung V8 (2026), mobilier et poste informatique. Location à la journée, ménage et consommables inclus.',
     surfaceM2: 20,
     pricePerDayExTax: 150,
     currency: 'EUR',
@@ -42,7 +43,8 @@ export const rooms: Room[] = [
       {
         id: 'ultrasound',
         title: 'Échographe Samsung V8',
-        description: 'Modèle 2026. Configuration détaillée à confirmer selon votre pratique.',
+        description:
+          'Modèle 2026, avec une sonde endovaginale (endocavitaire) et une sonde volumique.',
       },
       {
         id: 'furniture',
@@ -52,41 +54,48 @@ export const rooms: Room[] = [
       {
         id: 'computer',
         title: 'Ordinateur',
-        description: 'Un ordinateur est présent dans le cabinet.',
+        description: 'Poste informatique à disposition.',
       },
       {
         id: 'printer',
         title: 'Imprimante d’échographie',
-        description: 'Une imprimante d’échographie complète l’équipement de la salle.',
+        description: 'Imprimante d’échographie incluse.',
       },
+      { id: 'imonecho', title: 'Imonecho', description: 'Logiciel Imonecho mis à disposition.' },
+      { id: 'medifile', title: 'Medifile', description: 'Connexion à la plateforme Medifile.' },
+      { id: 'vitale', title: 'Carte Vitale', description: 'Lecteur de carte Vitale disponible.' },
     ],
-    // User-supplied clinic photos. Never describe the pictured Voluson as a Samsung V8.
-    // hero1.webp is intentionally omitted: the distinct consultation room is not a rental listing.
+    includedServices: ['Ménage inclus', 'Consommables inclus'],
+    // Authentic client-supplied photographs; original filenames and extensions retained.
     images: [
       {
-        src: '/images/clinic2.jpeg',
-        alt: 'Salle avec un échographe Voluson, un fauteuil d’examen, un paravent en bois et un bureau près de fenêtres aux rideaux ocre.',
-        caption: 'Vue de la salle d’échographie',
-        note: 'L’échographe photographié est un Voluson. L’offre de location prévoit un Samsung V8 (2026).',
-        width: 1086,
-        height: 1448,
-        objectPosition: '50% 58%',
+        src: '/images/img1.jpeg',
+        alt: 'Salle d’échographie avec appareil Samsung, lit d’examen, rideaux dorés et mobilier en bois.',
+        caption: 'Salle d’échographie équipée',
+        width: 1200,
+        height: 1600,
+        objectPosition: '50% 60%',
       },
       {
-        src: '/images/clinic1.jpeg',
-        alt: 'Espace d’accueil avec des sièges en rotin, des miroirs, des portes numérotées et l’inscription « Bienvenue au centre Via Sana ».',
-        caption: 'Espace d’accueil du centre',
-        width: 1170,
-        height: 754,
-        objectPosition: '50% 50%',
+        src: '/images/img2.jpeg',
+        alt: 'Autre angle de la salle d’examen : meuble de rangement en bois, miroirs et rideaux dorés.',
+        caption: 'Un environnement professionnel et soigné',
+        width: 1600,
+        height: 1200,
       },
       {
-        src: '/images/hero2.webp',
-        alt: 'Autre vue de l’espace d’accueil, avec des sièges en rotin de part et d’autre du passage et une étagère murale arrondie.',
-        caption: 'Autre vue de l’espace d’accueil',
-        width: 680,
-        height: 453,
-        objectPosition: '50% 50%',
+        src: '/images/img3.jpeg',
+        alt: 'Bureau de consultation avec ordinateur et chaises bleues, devant une fenêtre donnant sur les façades lyonnaises.',
+        caption: 'La lumière et les façades de Lyon',
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: '/images/img4.jpeg',
+        alt: 'Vue d’ensemble de l’espace de consultation, avec bureau en bois, ordinateur et deux chaises bleues.',
+        caption: 'L’espace de consultation',
+        width: 1600,
+        height: 1200,
       },
     ],
     location: {
@@ -95,10 +104,7 @@ export const rooms: Room[] = [
       city: 'Lyon',
       country: 'France',
     },
-    eligibleProfessions: [
-      'Médecins pratiquant l’échographie',
-      'Sages-femmes formées à l’échographie',
-    ],
+    eligibleProfessions: ['Médecins échographistes', 'Sages-femmes échographistes'],
     rentalFrequency: 'day',
     availabilityDescription: 'Disponibilités sur demande',
     status: 'on-request',

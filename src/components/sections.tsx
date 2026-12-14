@@ -51,55 +51,95 @@ export function PageIntro({
 export function Facts({ room = featuredRoom }: { room?: Room }) {
   return (
     <div className="facts">
-      <div>
-        <Icon name="area" />
-        <span>
-          <strong>{room.surfaceM2} m²</strong>
-          <small>Surface du cabinet</small>
-        </span>
-      </div>
-      <div>
-        <Icon name="ultrasound" />
-        <span>
-          <strong>
-            Samsung V8 <sup>2026</sup>
-          </strong>
-          <small>Échographe inclus</small>
-        </span>
-      </div>
-      <div>
-        <Icon name="calendar" />
-        <span>
-          <strong>{formatPrice(room.pricePerDayExTax)}</strong>
-          <small>Location à la journée</small>
-        </span>
-      </div>
-      <div>
-        <Icon name="pin" />
-        <span>
-          <strong>
-            Lyon 1<sup>er</sup>
-          </strong>
-          <small>Au cœur de la ville</small>
-        </span>
-      </div>
+      {[
+        ['01', 'Un cabinet prêt à l’emploi', 'Échographe, mobilier et informatique'],
+        ['02', 'À la journée', 'Selon les disponibilités du cabinet'],
+        ['03', 'Ménage & consommables', 'Inclus dans la location'],
+        ['04', room.location.city, room.location.street],
+      ].map(([number, title, description]) => (
+        <div key={number}>
+          <span className="fact-number">{number}</span>
+          <span>
+            <strong>{title}</strong>
+            <small>{description}</small>
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
-export function EquipmentList({ room = featuredRoom }: { room?: Room }) {
+
+export function EquipmentList({
+  room = featuredRoom,
+  supporting = false,
+}: {
+  room?: Room;
+  supporting?: boolean;
+}) {
   return (
     <div className="equipment-grid">
-      {room.equipment.map((item, index) => (
-        <article className="equipment-item" key={item.id}>
-          <div className="equipment-top">
-            <Icon name={item.id} />
-            <span>0{index + 1}</span>
-          </div>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </article>
-      ))}
+      {room.equipment
+        .filter((item) => !supporting || item.id !== 'ultrasound')
+        .map((item, index) => (
+          <article className="equipment-item" key={item.id}>
+            <div className="equipment-top">
+              <span className="equipment-label">À DISPOSITION</span>
+              <span>0{index + 1}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
     </div>
+  );
+}
+export function EquipmentShowcase({ room = featuredRoom }: { room?: Room }) {
+  return (
+    <section className="equipment-section" id="equipement">
+      <div className="container">
+        <SectionHeading
+          eyebrow="L’ÉQUIPEMENT DU CABINET"
+          title={
+            <>
+              Un équipement complet
+              <br />
+              <em>pour votre pratique.</em>
+            </>
+          }
+          text="Un cabinet pensé pour l’exercice de l’échographie gynécologique et obstétricale."
+        />
+        <div className="equipment-showcase">
+          <RoomVisual photo={room.images[0]} />
+          <div className="equipment-showcase-copy">
+            <span className="eyebrow">L’ÉCHOGRAPHE À VOTRE DISPOSITION</span>
+            <h3 className="samsung-title">
+              Samsung <span>V8</span>
+            </h3>
+            <span className="equipment-year">MODÈLE 2026</span>
+            <p>
+              Échographe Samsung V8 mis à disposition dans le cabinet, avec une sonde endovaginale
+              et une sonde volumique.
+            </p>
+            <ul className="probe-list">
+              <li>
+                <Icon name="check" /> Sonde endovaginale / endocavitaire
+              </li>
+              <li>
+                <Icon name="check" /> Sonde volumique
+              </li>
+            </ul>
+            <Button href={inquiryHref(room)} variant="text" event="contact_click">
+              Échanger sur votre pratique
+            </Button>
+          </div>
+        </div>
+        <EquipmentList room={room} supporting />
+        <p className="equipment-note">
+          Nous échangeons avec vous sur l’adéquation de la configuration à votre pratique avant
+          toute location.
+        </p>
+      </div>
+    </section>
   );
 }
 export function Gallery({ room = featuredRoom }: { room?: Room }) {
@@ -110,20 +150,21 @@ export function Gallery({ room = featuredRoom }: { room?: Room }) {
           eyebrow="LE LIEU"
           title={
             <>
-              Un aperçu de votre
+              Découvrez votre futur
               <br />
-              <em>prochain cabinet.</em>
+              <em>espace de travail.</em>
             </>
           }
         />
         <p className="section-aside">
-          Un espace de 20 m² au sein du Centre d’Échographie de la Femme OPÉRA.
+          Des rideaux dorés, du bois et la lumière de Lyon. Découvrez les espaces d’examen et de
+          consultation du cabinet.
         </p>
       </div>
       {room.images.length ? (
         <div className="photo-gallery">
-          {room.images.map((photo) => (
-            <RoomVisual photo={photo} key={photo.src} gallery />
+          {room.images.map((photo, index) => (
+            <RoomVisual photo={photo} key={photo.src} gallery small={index > 1} />
           ))}
         </div>
       ) : (
@@ -137,7 +178,7 @@ export function Gallery({ room = featuredRoom }: { room?: Room }) {
             </h3>
             <p>
               Les photographies du cabinet seront prochainement présentées ici. Vous souhaitez
-              découvrir les lieux ? Échangeons pour organiser une visite.
+              découvrir les lieux ? Échangeons pour organiser une visite.
             </p>
             <Button href={inquiryHref(room, true)} variant="text" event="request_visit_click">
               Demander une visite
@@ -167,32 +208,38 @@ export function Pricing({ room = featuredRoom }: { room?: Room }) {
     <section className="pricing-section">
       <div className="container pricing-grid">
         <SectionHeading
-          eyebrow="UNE LOCATION À LA JOURNÉE"
+          eyebrow="LOCATION CLÉ EN MAIN"
           title={
             <>
-              Votre pratique.
+              Votre activité,
               <br />
-              <em>Votre rythme.</em>
+              <em>sans les contraintes d’installation.</em>
             </>
           }
-          text="Un tarif lisible, pour envisager votre activité dans un cabinet équipé. Les jours et les modalités sont à convenir directement avec le centre."
+          text="Un cabinet d’échographie équipé, proposé à la location à la journée, avec ménage et consommables inclus."
         />
         <div className="price-panel">
           <div className="price-heading">
             <span className="eyebrow">LE CABINET ÉQUIPÉ</span>
-            <span>20 m²</span>
+            <span>{room.surfaceM2} m²</span>
           </div>
           <p className="price">
             <strong>{room.pricePerDayExTax} €</strong>
             <span>HT / jour</span>
           </p>
           <p className="price-note">Hors taxes applicables · Location à la journée</p>
+          <p className="transparent-price">SANS FRAIS CACHÉS</p>
           <ul className="check-list">
-            {room.equipment.map((item) => (
-              <li key={item.id}>
+            {[
+              `Cabinet équipé de ${room.surfaceM2} m²`,
+              'Samsung V8 (2026) et deux sondes',
+              'Mobilier, informatique et imprimante',
+              'Imonecho, Medifile et lecteur de carte Vitale',
+              ...room.includedServices,
+            ].map((item) => (
+              <li key={item}>
                 <Icon name="check" />
-                {item.title}
-                {item.id === 'ultrasound' && ' (2026)'}
+                {item}
               </li>
             ))}
           </ul>
@@ -244,16 +291,8 @@ export function LocationPanel() {
   return (
     <section className="location-section" id="localisation">
       <div className="container location-grid">
-        <div className="location-art" aria-hidden="true">
-          <span className="location-coordinate">FRANCE · 69001</span>
-          <div className="location-type">
-            Lyon<span>01</span>
-          </div>
-          <div className="location-marker">
-            <Icon name="pin" />
-            <span>OPÉRA · CABINETS</span>
-          </div>
-          <span className="location-art-note">UNE ADRESSE AU CŒUR DE LYON</span>
+        <div className="location-photo">
+          <RoomVisual photo={featuredRoom.images[2]} />
         </div>
         <div className="location-copy">
           <SectionHeading
@@ -297,34 +336,34 @@ export function LocationPanel() {
 }
 export const faqs = [
   {
-    question: 'À qui s’adresse la location de ce cabinet ?',
+    question: 'À qui s’adresse la location de ce cabinet ?',
     answer:
       'Le cabinet est destiné aux médecins pratiquant l’échographie et aux sages-femmes formées à l’échographie. L’adéquation de votre activité à la salle et à son équipement est vérifiée lors de nos échanges.',
   },
   {
-    question: 'Quel est le tarif de location ?',
+    question: 'Quel est le tarif de location ?',
     answer:
-      'Le tarif est de 150 € HT par jour, hors taxes applicables. La location est proposée à la journée. Les conditions détaillées sont communiquées sur demande.',
+      'Le tarif est de 150 € HT par jour, avec ménage et consommables inclus. La location est proposée à la journée. Les conditions détaillées sont communiquées sur demande.',
   },
   {
-    question: 'Quels équipements sont mis à disposition ?',
+    question: 'Quels équipements sont mis à disposition ?',
     answer:
-      'La salle de 20 m² comprend un échographe Samsung V8, modèle 2026, du mobilier, un ordinateur et une imprimante d’échographie. Les sondes, options et logiciels installés sont à confirmer selon vos besoins.',
+      'La salle comprend un Samsung V8 (2026), une sonde endovaginale / endocavitaire, une sonde volumique, du mobilier, un ordinateur et une imprimante d’échographie. Le logiciel Imonecho, une connexion à Medifile et un lecteur de carte Vitale sont également mis à disposition.',
   },
   {
-    question: 'Comment connaître les jours disponibles ?',
+    question: 'Comment connaître les jours disponibles ?',
     answer:
       'Indiquez les dates ou jours souhaités dans le formulaire de contact. Alexandra Soldea étudiera votre demande et reviendra vers vous. Aucune réservation n’est confirmée automatiquement.',
   },
   {
-    question: 'Est-il possible de visiter le cabinet ?',
+    question: 'Est-il possible de visiter le cabinet ?',
     answer:
       'Vous pouvez demander une visite depuis le formulaire. Ses modalités et sa date seront convenues directement avec le centre, selon les possibilités.',
   },
   {
-    question: 'Le ménage et les consommables sont-ils inclus ?',
+    question: 'Le ménage et les consommables sont-ils inclus ?',
     answer:
-      'Ces modalités restent à préciser lors de votre demande, tout comme les horaires, les règles d’utilisation du matériel, l’assurance et les conditions contractuelles.',
+      'Oui. Le ménage et les consommables sont inclus dans le tarif de 150 € HT par jour. Les conditions détaillées de location vous sont communiquées sur demande.',
   },
 ];
 export function FAQ() {

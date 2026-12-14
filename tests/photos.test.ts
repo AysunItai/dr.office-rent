@@ -19,11 +19,10 @@ test('published photographs exist, match their declared dimensions and are disti
   assert.equal(hashes.size, featuredRoom.images.length);
 });
 
-test('the room photograph is not mislabelled as Samsung and the other consultation room is excluded', () => {
+test('the authentic Samsung room is featured and unlicensed product illustrations are excluded', () => {
   const hero = featuredRoom.images[0];
-  assert.equal(hero.src, '/images/clinic2.jpeg');
-  assert.match(hero.alt, /Voluson/);
-  assert.match(hero.note || '', /photographié est un Voluson/);
-  assert.match(hero.note || '', /offre de location prévoit un Samsung V8/);
-  assert.ok(!featuredRoom.images.some((photo) => photo.src.includes('hero1')));
+  assert.equal(hero.src, '/images/img1.jpeg');
+  assert.match(hero.alt, /Samsung/);
+  assert.ok(featuredRoom.images.every((photo) => photo.src.endsWith('.jpeg')));
+  assert.ok(!featuredRoom.images.some((photo) => photo.src.includes('ultr')));
 });

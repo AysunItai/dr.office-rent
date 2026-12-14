@@ -41,9 +41,8 @@ export default function PrivacyPage() {
         <h2>Données et finalité</h2>
         <p>
           Le formulaire recueille votre nom, votre e-mail professionnel, votre profession et les
-          jours souhaités. Le téléphone et le message sont facultatifs. Ces informations permettent
-          d’étudier votre projet et de vous répondre ; sans les champs obligatoires, la demande ne
-          peut pas être traitée.
+          jours souhaités, téléphone et message. Ces informations permettent d’étudier votre projet
+          et de vous répondre ; sans les champs obligatoires, la demande ne peut pas être traitée.
         </p>
         <p>
           Ne transmettez aucune donnée de santé ni information concernant vos patients. Les

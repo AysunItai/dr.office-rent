@@ -3,7 +3,7 @@ import { PageIntro, Pricing, SectionHeading, FAQ } from '@/components/sections';
 import { pageMetadata } from '@/lib/site';
 export const metadata = pageMetadata(
   'Tarif et modalités de location',
-  'Cabinet d’échographie à Lyon : 150 € HT par jour. Découvrez les informations confirmées et échangez avec le centre pour les conditions détaillées.',
+  'Cabinet d’échographie à Lyon : 150 € HT par jour. Location clé en main, ménage et consommables inclus. Conditions détaillées sur demande.',
   '/conditions',
 );
 export default function ConditionsPage() {
@@ -18,7 +18,7 @@ export default function ConditionsPage() {
             <em>Un échange pour la suite.</em>
           </>
         }
-        text="Une location à la journée, un équipement identifié et des modalités convenues directement avec le centre avant tout engagement."
+        text="Location clé en main, sans frais cachés. Un cabinet équipé à la journée, avec ménage et consommables inclus. Conditions détaillées sur demande."
       />
       <Pricing />
       <section className="section container conditions-grid">
@@ -36,14 +36,14 @@ export default function ConditionsPage() {
           <h3>Ce qui est confirmé</h3>
           <p>
             Un cabinet de 20 m² à Lyon 1er, proposé à la journée à 150 € HT, avec un Samsung V8
-            (2026), du mobilier, un ordinateur et une imprimante d’échographie. Le tarif est exprimé
-            hors taxes applicables.
+            (2026), une sonde endovaginale et une sonde volumique, du mobilier, un ordinateur et une
+            imprimante d’échographie. Imonecho, une connexion à Medifile et un lecteur de carte
+            Vitale sont mis à disposition. Le ménage et les consommables sont inclus.
           </p>
           <h3>Les modalités à convenir</h3>
           <p>
-            Les jours disponibles et les horaires, le ménage, les consommables, les règles
-            d’utilisation du matériel, l’assurance et les qualifications requises sont précisés lors
-            de nos échanges.
+            Les jours disponibles et les horaires, les règles d’utilisation du matériel, l’assurance
+            et les qualifications requises sont précisés lors de nos échanges.
           </p>
           <p>
             Les responsabilités d’entretien, le dépôt de garantie éventuel, l’annulation, le contrat

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!room) return {};
   return pageMetadata(
     `${room.title} équipé à louer à Lyon`,
-    `${room.surfaceM2} m² à Lyon 1er, Samsung V8 (2026). Location à ${room.pricePerDayExTax} € HT par jour. Découvrez l’équipement et demandez les disponibilités.`,
+    `${room.surfaceM2} m² à Lyon 1er, Samsung V8 (2026). Location à ${room.pricePerDayExTax} € HT par jour. Ménage et consommables inclus. Disponibilités sur demande.`,
     roomHref(room),
   );
 }
@@ -38,6 +38,7 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
         '@type': 'Service',
         name: `Location du ${room.title.toLowerCase()} à Lyon`,
         description: room.description,
+        image: room.images.map((photo) => new URL(photo.src, base).href),
         serviceType: 'Location de cabinet d’échographie à la journée',
         areaServed: { '@type': 'City', name: room.location.city },
         url: new URL(roomHref(room), base).href,
@@ -76,7 +77,7 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
           </p>
           <p>
             {room.availabilityDescription}.<br />
-            Location à la journée.
+            Location clé en main · Ménage et consommables inclus.
           </p>
           <Button href={inquiryHref(room)} event="contact_click">
             Demander les disponibilités
@@ -103,8 +104,8 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
         />
         <EquipmentList room={room} />
         <p className="equipment-note">
-          Les sondes, fonctionnalités, consommables et logiciels ne sont pas présumés inclus. Leur
-          mise à disposition est à préciser avec le centre.
+          Le ménage et les consommables sont inclus. Nous échangeons avec vous sur l’adéquation de
+          la configuration à votre pratique.
         </p>
       </section>
       <Gallery room={room} />

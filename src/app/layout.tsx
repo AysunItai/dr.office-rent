@@ -10,13 +10,13 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    'Un cabinet d’échographie équipé de 20 m² à Lyon 1er. Samsung V8 (2026), location à la journée à 150 € HT. Disponibilités sur demande.',
+    'Un cabinet d’échographie équipé de 20 m² à Lyon 1er. Samsung V8 (2026), 150 € HT par jour, ménage et consommables inclus. Disponibilités sur demande.',
   robots: { index: isIndexable(), follow: isIndexable() },
   applicationName: siteName,
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#contenu">
           Aller au contenu

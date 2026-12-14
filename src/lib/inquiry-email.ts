@@ -1,3 +1,4 @@
+import { inquiryMailConfig } from './inquiry-config';
 import { createHash } from 'node:crypto';
 import type { Inquiry } from './inquiry-schema';
 import type { Room } from './rooms';
@@ -20,6 +21,7 @@ export function inquiryEmailText(data: Inquiry, room: Room) {
   ].join('\n');
 }
 export async function sendInquiryEmail(data: Inquiry, room: Room): Promise<boolean> {
+  const { from, to } = inquiryMailConfig();
   const text = inquiryEmailText(data, room);
   // Stable across retries and tabs for identical content on the same UTC day.
   const key = createHash('sha256')
@@ -33,8 +35,8 @@ export async function sendInquiryEmail(data: Inquiry, room: Room): Promise<boole
       'Idempotency-Key': `inquiry-${key}`,
     },
     body: JSON.stringify({
-      from: process.env.INQUIRY_FROM_EMAIL,
-      to: [process.env.INQUIRY_TO_EMAIL],
+      from,
+      to: [to],
       reply_to: data.email,
       subject: `OPÉRA — ${data.intent === 'visit' ? 'Demande de visite' : 'Demande de disponibilités'}`,
       text,

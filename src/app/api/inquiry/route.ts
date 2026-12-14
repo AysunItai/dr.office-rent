@@ -28,8 +28,26 @@ async function readBody(request: Request): Promise<unknown> {
 }
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  const allowedOrigin =
-    process.env.NODE_ENV === 'production' ? getSiteUrl()?.origin : new URL(request.url).origin;
+  const requestUrl = new URL(request.url);
+  let allowedOrigin =
+    process.env.NODE_ENV === 'production' ? getSiteUrl()?.origin : requestUrl.origin;
+  // Next's local server may normalize 127.0.0.1 to localhost internally.
+  // Accept equivalent loopback origins only in development, on the same protocol and port.
+  if (process.env.NODE_ENV !== 'production' && origin) {
+    try {
+      const incoming = new URL(origin);
+      const loopback = new Set(['localhost', '127.0.0.1', '[::1]']);
+      if (
+        loopback.has(requestUrl.hostname) &&
+        loopback.has(incoming.hostname) &&
+        incoming.protocol === requestUrl.protocol &&
+        incoming.port === requestUrl.port
+      )
+        allowedOrigin = incoming.origin;
+    } catch {
+      /* Invalid origins are rejected below. */
+    }
+  }
   if (!origin || origin !== allowedOrigin || request.headers.get('sec-fetch-site') === 'cross-site')
     return reply({ message: 'Origine de la demande non autorisée.' }, 403);
   if (!request.headers.get('content-type')?.startsWith('application/json'))

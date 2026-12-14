@@ -50,6 +50,17 @@ for (const width of [320, 375, 390, 768, 1024, 1440]) {
             }).length,
         );
       expect(clipped, path).toBe(0);
+      if ([390, 1440].includes(width) && path !== '/') {
+        for (const image of await page.locator('main img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await expect(image).toHaveJSProperty('complete', true);
+        }
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await page.screenshot({
+          path: `test-results/page-${path.slice(1).replaceAll('/', '-')}-${width}.png`,
+          fullPage: true,
+        });
+      }
     }
   });
 }
@@ -73,9 +84,7 @@ test('mobile navigation opens, escapes, restores focus and follows room link', a
 test('real photographs, FAQ keyboard interaction and visit intent', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-visual img')).toBeVisible();
-  await expect(page.locator('.hero-visual figcaption')).toContainText(
-    'photographié est un Voluson',
-  );
+  await expect(page.locator('.hero-visual img')).toHaveAttribute('alt', /appareil Samsung/);
   const summary = page.locator('summary').first();
   await summary.focus();
   await page.keyboard.press('Enter');
@@ -92,6 +101,8 @@ test('invalid form focuses first error, other profession requires detail, dev su
   await expect(page.getByLabel('Nom complet')).toBeFocused();
   await page.getByLabel('Nom complet').fill('Camille Exemple');
   await page.getByLabel('E-mail professionnel').fill('camille@example.test');
+  await page.getByLabel('Téléphone').fill('+33 6 00 00 00 00');
+  await page.getByLabel('Votre message').fill('Je souhaite connaître les journées proposées.');
   await page
     .getByRole('combobox', { name: 'Profession *', exact: true })
     .selectOption('Autre (à préciser)');
@@ -114,6 +125,8 @@ test('provider failure preserves fields; a confirmed send shows success and bloc
   await page.goto('/contact');
   await page.getByLabel('Nom complet').fill('Camille Exemple');
   await page.getByLabel('E-mail professionnel').fill('camille@example.test');
+  await page.getByLabel('Téléphone').fill('+33 6 00 00 00 00');
+  await page.getByLabel('Votre message').fill('Je souhaite connaître les journées proposées.');
   await page
     .getByRole('combobox', { name: 'Profession *', exact: true })
     .selectOption('Médecin échographiste');
@@ -123,7 +136,9 @@ test('provider failure preserves fields; a confirmed send shows success and bloc
     route.fulfill({ status: 502, json: { message: 'L’envoi n’a pas pu être confirmé.' } }),
   );
   await page.getByRole('button', { name: 'Envoyer ma demande', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('L’envoi n’a pas pu être confirmé.');
+  await expect(page.locator('.contact-form').getByRole('alert')).toContainText(
+    'L’envoi n’a pas pu être confirmé.',
+  );
   await expect(page.getByLabel('Nom complet')).toHaveValue('Camille Exemple');
   await page.unroute('**/api/inquiry');
   let count = 0;
@@ -153,7 +168,7 @@ test('no external network requests, cookies or storage during normal browsing', 
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
 
-for (const width of [320, 375, 390, 768, 1440]) {
+for (const width of [320, 375, 390, 768, 1024, 1440]) {
   test(`photographs load and reserve layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     let releaseImages!: () => void;
@@ -169,13 +184,13 @@ for (const width of [320, 375, 390, 768, 1440]) {
     expect(initialFrame!.height).toBeGreaterThan(0);
     releaseImages();
     const hero = page.locator('.hero-visual img');
-    await expect(hero).toHaveAttribute('alt', /échographe Voluson/);
+    await expect(hero).toHaveAttribute('alt', /appareil Samsung/);
     await expect(hero).toHaveJSProperty('complete', true);
     expect(await hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator('.hero-rate')).toContainText('150 €');
     const cta = page
       .locator('.hero')
-      .getByRole('link', { name: 'Demander une disponibilité', exact: true });
+      .getByRole('link', { name: 'Demander les disponibilités', exact: true });
     await expect(cta).toBeVisible();
     const ctaBox = await cta.boundingBox();
     expect(ctaBox!.y + ctaBox!.height).toBeLessThan(900);
@@ -197,13 +212,20 @@ for (const width of [320, 375, 390, 768, 1440]) {
         return rect.width / rect.height;
       }),
     );
-    expect(ratios[0]).toBeCloseTo(1086 / 1448, 2);
-    expect(ratios[1]).toBeCloseTo(1170 / 754, 2);
-    expect(ratios[2]).toBeCloseTo(680 / 453, 2);
+    expect(ratios[0]).toBeCloseTo(1200 / 1600, 2);
+    expect(ratios[1]).toBeCloseTo(1600 / 1200, 2);
+    expect(ratios[2]).toBeCloseTo(1600 / 1200, 2);
+    expect(ratios[3]).toBeCloseTo(1600 / 1200, 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    await page.evaluate(() => window.scrollTo(0, 0));
+    // Load all below-fold photos before capturing the complete page.
+    for (const image of await page.locator('main img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('complete', true);
+      expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.screenshot({ path: `test-results/home-photos-${width}.png`, fullPage: true });
   });
 }
@@ -213,6 +235,6 @@ test('a failed photograph falls back without blocking the rental inquiry', async
   await expect(page.locator('.hero-visual .room-visual')).toBeVisible();
   await expect(page.locator('.hero-rate')).toContainText('150 €');
   await expect(
-    page.locator('.hero').getByRole('link', { name: 'Demander une disponibilité', exact: true }),
+    page.locator('.hero').getByRole('link', { name: 'Demander les disponibilités', exact: true }),
   ).toBeVisible();
 });

@@ -4,28 +4,26 @@ Nothing has been deployed. Do not deploy, configure a domain, purchase a domain,
 
 ## Still needed from the client
 
-1. Confirm that the supplied ultrasound-room and Via Sana reception photos illustrate this rental address. Provide a current installed Samsung V8 photo to replace the visibly different Voluson, and review the active monitor image for patient data (see ASSETS.md).
-2. Final brand/domain approval. `locationcabinetlyon.fr` remains provisional. “OPÉRA · Cabinets” is the proposed rental-site identity, not a claim about a separately registered business.
-3. Rental inquiry recipient and verified sending domain; new-project Resend credentials.
-4. Operator's legal identity and structure, applicable registration/professional particulars, public business contact, publishing director and actual host details.
-5. Privacy controller identity, mailbox retention period, selected processors, location/transfers and rights contact. Confirm the privacy notice with the operator before setting `LEGAL_READY=true`.
-6. Available days and rental hours.
-7. Installed ultrasound probes, enabled options, software licenses and equipment usage rules.
-8. Whether cleaning, consumables, utilities, internet or other services are included (none are claimed).
-9. Qualification verification, insurance requirements, maintenance responsibilities and any deposit.
-10. Contract, cancellation and payment arrangements; VAT treatment with the client/accountant. No TTC amount is shown.
+1. Final production domain. The supplied Vercel address is a live preview; `SITE_URL` remains unset until the canonical origin is confirmed.
+2. Dedicated Resend API key and sender on a verified domain (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`). The rental recipient is confirmed as `cabinett.gynecologielyon@gmail.com`, and can be overridden with `RENTAL_INQUIRY_TO_EMAIL`.
+3. Operator's legal identity, registration/professional particulars, public contact, publishing director and actual host details.
+4. Privacy controller, mailbox retention, processors, regions/transfers and rights contact. Review the rendered notice before setting `LEGAL_READY=true`.
+5. Shared Redis REST rate limiter and dedicated salt (at least 32 characters) for serverless production protection.
+6. Rental days/hours and detailed contract, qualification, insurance, equipment-use, payment and cancellation terms, communicated on request. No unconfirmed terms or TTC amounts are published.
+
+Already confirmed: the four real room photographs, 20 m², Samsung V8 (2026), endovaginal/endocavitary and volumetric probes, furniture, computer, ultrasound printer, Imonecho, Medifile connection, Carte Vitale reader, cleaning, consumables and 150 € HT/day. The independent product PNGs are not used; their publication rights are not required for the current design.
 
 The missing operational terms do not prevent initial inquiries. They are described as “Conditions détaillées communiquées sur demande.” Missing legal/contact processing details do prevent live collection until approved.
 
 ## Before public launch
 
 - [ ] Review French copy, exact offer and proposed visual identity with Alexandra.
-- [ ] Review the integrated user-supplied photographs, confirm the room/address, and resolve the equipment-photo discrepancy and active-monitor privacy check before public launch.
+- [ ] Review the four authentic clinic photographs and final crops in the redesigned pages.
 - [ ] Complete the legal/privacy variables and review the rendered pages. If a field does not apply, use a client-approved explanation, not a fictional registration value.
 - [ ] Confirm the actual privacy basis, data retention, hosting/email/limiter regions and processing agreements. Keep the policy aligned with deployed services.
 - [ ] Select a separate Vercel project and repository (future action only). Never point deployment at the patient-site project.
 - [ ] Use Node 22 LTS; install with `npm ci` and check the lockfile.
-- [ ] With registry access, run `npm audit`, update compatible stable/security releases as needed and rerun all checks. Installed Next.js/Tailwind versions are from the available offline cache, not the newest registry patches.
+- [ ] Rerun `npm audit` before release; the redesign includes a Next.js security update. See VERIFICATION.md.
 - [ ] Configure new-project Resend key, approved recipient and a verified sender. Configure DNS only with explicit authorization.
 - [ ] Configure a shared Redis REST limiter in a reviewed region and a new random salt. Use the provider's least-privilege token options. No inquiry data is stored there.
 - [ ] Configure platform firewall/bot controls and sensible function limits. Do not enable request-body logging. Ensure forwarded-IP behavior matches the host; the code is conservative outside Vercel.
