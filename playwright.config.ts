@@ -11,7 +11,10 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run dev -- --hostname 127.0.0.1 --port 3100',
+    command:
+      process.env.PLAYWRIGHT_PRODUCTION === '1'
+        ? 'npm run start -- --hostname 127.0.0.1 --port 3100'
+        : 'npm run dev -- --hostname 127.0.0.1 --port 3100',
     url: 'http://127.0.0.1:3100',
     reuseExistingServer: false,
     timeout: 120_000,

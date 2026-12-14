@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { TourLauncher } from './room-tour/tour-launcher';
+import { tourRoomId } from '@/lib/room-tour';
 import { Button } from './button';
 import { Icon } from './icon';
 import { RoomVisual } from './room-visual';
@@ -164,7 +166,17 @@ export function Gallery({ room = featuredRoom }: { room?: Room }) {
       {room.images.length ? (
         <div className="photo-gallery">
           {room.images.map((photo, index) => (
-            <RoomVisual photo={photo} key={photo.src} gallery small={index > 1} />
+            <RoomVisual
+              photo={photo}
+              key={photo.src}
+              gallery
+              small={index > 1}
+              overlay={
+                index === 0 && room.id === tourRoomId ? (
+                  <TourLauncher roomId={room.id} />
+                ) : undefined
+              }
+            />
           ))}
         </div>
       ) : (

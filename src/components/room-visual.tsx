@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { RoomImage } from '@/lib/rooms';
 
 const featureSizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1199px) 48vw, 630px';
@@ -13,12 +13,14 @@ export function RoomVisual({
   compact = false,
   gallery = false,
   small = false,
+  overlay,
 }: {
   photo?: RoomImage;
   priority?: boolean;
   compact?: boolean;
   gallery?: boolean;
   small?: boolean;
+  overlay?: ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
   if (photo && !failed) {
@@ -40,6 +42,7 @@ export function RoomVisual({
             style={{ objectPosition: photo.objectPosition || '50% 50%' }}
             onError={() => setFailed(true)}
           />
+          {overlay}
         </div>
         <figcaption>
           <span>{photo.caption}</span>
