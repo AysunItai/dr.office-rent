@@ -47,19 +47,43 @@ test('all rendered internal links resolve to implemented public routes or valid 
     }
   }
 });
-test('room and homepage include the real offer, an honest image fallback and no invented photo', () => {
+test('room and homepage show the supplied room photo and disclose the equipment difference', () => {
   for (const path of ['/', '/cabinets/salle-echographie-lyon']) {
     const source = html(path);
-    assert.ok(source.includes('Photographies à venir'));
+    assert.ok(source.includes('clinic2.jpeg'));
+    assert.ok(source.includes('L’échographe photographié est un Voluson.'));
+    assert.ok(!source.includes('Photographies à venir'));
+    assert.ok(!source.includes('hero1.webp'));
     assert.ok(source.includes('150'));
     assert.ok(source.includes('HT / jour'));
     assert.ok(source.includes('Samsung V8'));
     assert.ok(source.includes('2026'));
     assert.ok(source.includes('Disponibilités sur demande'));
-    assert.ok(!source.includes('<img '));
+    assert.ok(source.includes('<img '));
   }
 });
 test('built robots blocks indexing and sitemap omits unconfirmed production URLs', () => {
   assert.match(readFileSync('.next/server/app/robots.txt.body', 'utf8'), /Disallow: \//);
   assert.ok(!readFileSync('.next/server/app/sitemap.xml.body', 'utf8').includes('<loc>'));
+});
+
+test('only the featured room image is preloaded; gallery images are lazy and have responsive sizes', () => {
+  for (const path of ['/', '/cabinets/salle-echographie-lyon']) {
+    const source = html(path);
+    const imagePreloads = [...source.matchAll(/<link\b[^>]+>/g)]
+      .map((m) => m[0])
+      .filter((tag) => tag.includes('rel="preload"') && tag.includes('as="image"'));
+    assert.equal(imagePreloads.length, 1, path);
+    assert.ok(imagePreloads[0].includes('clinic2.jpeg'));
+    const images = [...source.matchAll(/<img\b[^>]+>/g)].map((m) => m[0]);
+    assert.equal(images.length, 4, path);
+    assert.equal(images.filter((tag) => tag.includes('loading="lazy"')).length, 3, path);
+    for (const image of images) {
+      assert.match(image, /alt="[^"]+"/);
+      assert.ok(image.includes('srcSet='));
+      assert.ok(image.includes('sizes='));
+      assert.ok(image.includes('/_next/image?'));
+    }
+    assert.equal((source.match(/room-photo room-photo--gallery/g) || []).length, 3, path);
+  }
 });

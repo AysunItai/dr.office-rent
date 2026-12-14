@@ -45,12 +45,16 @@ async function withEnv(
     process.env = old;
   }
 }
-test('only the confirmed room is listed; no fabricated photographs or availability', () => {
+test('only the confirmed room is listed with supplied photos and no invented availability', () => {
   assert.equal(rooms.length, 1);
   assert.equal(featuredRoom.surfaceM2, 20);
   assert.equal(featuredRoom.pricePerDayExTax, 150);
   assert.equal(featuredRoom.status, 'on-request');
-  assert.equal(featuredRoom.images.length, 0);
+  assert.deepEqual(
+    featuredRoom.images.map((image) => image.src),
+    ['/images/clinic2.jpeg', '/images/clinic1.jpeg', '/images/hero2.webp'],
+  );
+  assert.match(featuredRoom.images[0].note || '', /photographié est un Voluson/);
   assert.deepEqual(
     featuredRoom.equipment.map((e) => e.id),
     ['ultrasound', 'furniture', 'computer', 'printer'],

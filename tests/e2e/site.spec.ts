@@ -70,9 +70,12 @@ test('mobile navigation opens, escapes, restores focus and follows room link', a
   await expect(page).toHaveURL(/\/cabinets$/);
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
 });
-test('honest image fallback, FAQ keyboard interaction and visit intent', async ({ page }) => {
+test('real photographs, FAQ keyboard interaction and visit intent', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Photographies à venir', { exact: true })).toBeVisible();
+  await expect(page.locator('.hero-visual img')).toBeVisible();
+  await expect(page.locator('.hero-visual figcaption')).toContainText(
+    'photographié est un Voluson',
+  );
   const summary = page.locator('summary').first();
   await summary.focus();
   await page.keyboard.press('Enter');
@@ -148,4 +151,68 @@ test('no external network requests, cookies or storage during normal browsing', 
   expect(external).toEqual([]);
   expect(await context.cookies()).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});
+
+for (const width of [320, 375, 390, 768, 1440]) {
+  test(`photographs load and reserve layout at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    let releaseImages!: () => void;
+    const imagesAllowed = new Promise<void>((resolve) => {
+      releaseImages = resolve;
+    });
+    await page.route('**/_next/image?**', async (route) => {
+      await imagesAllowed;
+      await route.continue();
+    });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const initialFrame = await page.locator('.hero .room-photo-frame').boundingBox();
+    expect(initialFrame!.height).toBeGreaterThan(0);
+    releaseImages();
+    const hero = page.locator('.hero-visual img');
+    await expect(hero).toHaveAttribute('alt', /échographe Voluson/);
+    await expect(hero).toHaveJSProperty('complete', true);
+    expect(await hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('.hero-rate')).toContainText('150 €');
+    const cta = page
+      .locator('.hero')
+      .getByRole('link', { name: 'Demander une disponibilité', exact: true });
+    await expect(cta).toBeVisible();
+    const ctaBox = await cta.boundingBox();
+    expect(ctaBox!.y + ctaBox!.height).toBeLessThan(900);
+    await hero.evaluate((image: HTMLImageElement) => image.decode());
+    const loadedFrame = await page.locator('.hero .room-photo-frame').boundingBox();
+    expect(loadedFrame!.height).toBeCloseTo(initialFrame!.height, 0);
+    await page.locator('#galerie').scrollIntoViewIfNeeded();
+    for (const image of await page.locator('.photo-gallery img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveAttribute('loading', 'lazy');
+      await expect(image).toHaveJSProperty('complete', true);
+      expect(
+        await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+    const ratios = await page.locator('.photo-gallery .room-photo-frame').evaluateAll((frames) =>
+      frames.map((frame) => {
+        const rect = frame.getBoundingClientRect();
+        return rect.width / rect.height;
+      }),
+    );
+    expect(ratios[0]).toBeCloseTo(1086 / 1448, 2);
+    expect(ratios[1]).toBeCloseTo(1170 / 754, 2);
+    expect(ratios[2]).toBeCloseTo(680 / 453, 2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: `test-results/home-photos-${width}.png`, fullPage: true });
+  });
+}
+test('a failed photograph falls back without blocking the rental inquiry', async ({ page }) => {
+  await page.route('**/_next/image?**', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('.hero-visual .room-visual')).toBeVisible();
+  await expect(page.locator('.hero-rate')).toContainText('150 €');
+  await expect(
+    page.locator('.hero').getByRole('link', { name: 'Demander une disponibilité', exact: true }),
+  ).toBeVisible();
 });

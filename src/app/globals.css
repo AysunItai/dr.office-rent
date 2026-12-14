@@ -480,20 +480,74 @@ p + p {
   white-space: nowrap;
 }
 .room-photo {
-  position: relative;
-  aspect-ratio: 1.08;
+  min-width: 0;
+  width: 100%;
   overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+.room-photo-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.12;
   background: var(--champagne);
 }
+.room-photo-image {
+  object-fit: cover;
+}
 .room-photo figcaption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 12px 18px;
-  font-size: 11px;
-  color: white;
-  background: #0b1f3ad9;
+  padding: 13px 17px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--navy);
+}
+.room-photo figcaption small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.room-photo--card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.room-photo--card .room-photo-frame {
+  flex: 1;
+}
+.hero-offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.hero-specs {
+  max-width: 180px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--navy);
+}
+.hero-rate {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: var(--navy);
+}
+.hero-rate strong {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.hero-rate > span {
+  font-size: 12px;
 }
 .facts {
   display: grid;
@@ -661,12 +715,34 @@ p + p {
 }
 .photo-gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+.photo-gallery > :first-child {
+  grid-row: span 2;
 }
 .photo-gallery > :only-child {
   grid-column: 1 / -1;
-  aspect-ratio: 2;
+  max-width: 700px;
+  margin-inline: auto;
+}
+.room-photo--gallery .room-photo-frame {
+  aspect-ratio: var(--photo-ratio);
+}
+.gallery-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.gallery-footer p {
+  font-size: 13px;
+  max-width: 440px;
+}
+.gallery-footer .button {
+  flex-shrink: 0;
 }
 .pricing-section {
   padding-block: var(--section-space);
@@ -1097,8 +1173,7 @@ p + p {
   gap: 55px;
   padding-bottom: 52px;
 }
-.room-detail-hero > .room-visual,
-.room-detail-hero > .room-photo {
+.room-detail-hero > .room-visual {
   aspect-ratio: 1.4;
 }
 .detail-summary {
@@ -1656,8 +1731,7 @@ p + p {
     gap: 35px;
     grid-template-columns: 1fr 1fr;
   }
-  .room-detail-hero > .room-visual,
-  .room-detail-hero > .room-photo {
+  .room-detail-hero > .room-visual {
     aspect-ratio: 0.8;
   }
   .equipment-feature {
@@ -1842,9 +1916,45 @@ p + p {
   .photo-gallery {
     grid-template-columns: 1fr;
   }
-  .photo-gallery > :only-child {
-    aspect-ratio: 1.1;
+  .photo-gallery > :first-child {
+    grid-row: auto;
   }
+  .gallery-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero .room-photo-frame,
+  .room-photo--card .room-photo-frame {
+    aspect-ratio: 4 / 3;
+  }
+  .hero {
+    padding-top: 24px;
+    gap: 24px;
+  }
+  .hero h1 {
+    margin-top: 18px;
+  }
+  .hero-description {
+    margin-top: 18px;
+  }
+  .hero-offer {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+  .hero-actions {
+    margin-top: 20px;
+  }
+  .hero .hero-footnote {
+    margin-top: 16px;
+  }
+  .hero-rate strong {
+    font-size: 30px;
+  }
+  .hero-specs {
+    font-size: 12px;
+  }
+
   .pricing-grid {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -1974,8 +2084,7 @@ p + p {
     gap: 30px;
     padding-bottom: 35px;
   }
-  .room-detail-hero > .room-visual,
-  .room-detail-hero > .room-photo {
+  .room-detail-hero > .room-visual {
     aspect-ratio: 1.1;
   }
   .detail-summary {
@@ -2248,10 +2357,6 @@ p + p {
   }
   .hero-footnote .footnote-separator {
     display: none;
-  }
-  .hero-footnote > span:last-child {
-    flex-basis: 100%;
-    margin-left: 11px;
   }
   .visual-center .eyebrow {
     font-size: 8px;

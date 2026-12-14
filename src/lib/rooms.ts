@@ -4,6 +4,8 @@ export type RoomImage = {
   caption: string;
   width: number;
   height: number;
+  objectPosition?: string;
+  note?: string;
 };
 export type Equipment = {
   id: 'ultrasound' | 'furniture' | 'computer' | 'printer';
@@ -58,8 +60,35 @@ export const rooms: Room[] = [
         description: 'Une imprimante d’échographie complète l’équipement de la salle.',
       },
     ],
-    // Add only client-approved photographs of this specific room. See docs/ASSETS.md.
-    images: [],
+    // User-supplied clinic photos. Never describe the pictured Voluson as a Samsung V8.
+    // hero1.webp is intentionally omitted: the distinct consultation room is not a rental listing.
+    images: [
+      {
+        src: '/images/clinic2.jpeg',
+        alt: 'Salle avec un échographe Voluson, un fauteuil d’examen, un paravent en bois et un bureau près de fenêtres aux rideaux ocre.',
+        caption: 'Vue de la salle d’échographie',
+        note: 'L’échographe photographié est un Voluson. L’offre de location prévoit un Samsung V8 (2026).',
+        width: 1086,
+        height: 1448,
+        objectPosition: '50% 58%',
+      },
+      {
+        src: '/images/clinic1.jpeg',
+        alt: 'Espace d’accueil avec des sièges en rotin, des miroirs, des portes numérotées et l’inscription « Bienvenue au centre Via Sana ».',
+        caption: 'Espace d’accueil du centre',
+        width: 1170,
+        height: 754,
+        objectPosition: '50% 50%',
+      },
+      {
+        src: '/images/hero2.webp',
+        alt: 'Autre vue de l’espace d’accueil, avec des sièges en rotin de part et d’autre du passage et une étagère murale arrondie.',
+        caption: 'Autre vue de l’espace d’accueil',
+        width: 680,
+        height: 453,
+        objectPosition: '50% 50%',
+      },
+    ],
     location: {
       street: '9 rue du Président Édouard Herriot',
       postalCode: '69001',

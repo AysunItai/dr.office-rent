@@ -55,9 +55,16 @@ export default function Home() {
             Un espace de consultation de 20 m², équipé d’un échographe Samsung V8, à louer à la
             journée pour les professionnels de santé concernés.
           </p>
+          <div className="hero-offer" aria-label="Surface, équipement et tarif de location">
+            <p className="hero-specs">20 m² · Samsung V8 (2026)</p>
+            <p className="hero-rate">
+              <strong>150 €</strong>
+              <span>HT / jour</span>
+            </p>
+          </div>
           <div className="hero-actions">
             <Button href="/contact" event="contact_click">
-              Demander les disponibilités
+              Demander une disponibilité
             </Button>
             <Button href={roomHref(featuredRoom)} variant="text">
               Découvrir le cabinet
@@ -66,8 +73,6 @@ export default function Home() {
           <div className="hero-footnote">
             <span className="status-dot" />
             {featuredRoom.availabilityDescription}
-            <span className="footnote-separator">/</span>
-            <span>150 € HT / jour</span>
           </div>
         </div>
         <div className="hero-visual">

@@ -4,7 +4,7 @@ Nothing has been deployed. Do not deploy, configure a domain, purchase a domain,
 
 ## Still needed from the client
 
-1. Authentic room and actual installed Samsung V8 photos, plus permission to publish (see ASSETS.md).
+1. Confirm that the supplied ultrasound-room and Via Sana reception photos illustrate this rental address. Provide a current installed Samsung V8 photo to replace the visibly different Voluson, and review the active monitor image for patient data (see ASSETS.md).
 2. Final brand/domain approval. `locationcabinetlyon.fr` remains provisional. “OPÉRA · Cabinets” is the proposed rental-site identity, not a claim about a separately registered business.
 3. Rental inquiry recipient and verified sending domain; new-project Resend credentials.
 4. Operator's legal identity and structure, applicable registration/professional particulars, public business contact, publishing director and actual host details.
@@ -20,7 +20,7 @@ The missing operational terms do not prevent initial inquiries. They are describ
 ## Before public launch
 
 - [ ] Review French copy, exact offer and proposed visual identity with Alexandra.
-- [ ] Approve and add authentic photos, or explicitly approve launching with the honest fallback.
+- [ ] Review the integrated user-supplied photographs, confirm the room/address, and resolve the equipment-photo discrepancy and active-monitor privacy check before public launch.
 - [ ] Complete the legal/privacy variables and review the rendered pages. If a field does not apply, use a client-approved explanation, not a fictional registration value.
 - [ ] Confirm the actual privacy basis, data retention, hosting/email/limiter regions and processing agreements. Keep the policy aligned with deployed services.
 - [ ] Select a separate Vercel project and repository (future action only). Never point deployment at the patient-site project.

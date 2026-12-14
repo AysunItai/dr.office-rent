@@ -122,8 +122,8 @@ export function Gallery({ room = featuredRoom }: { room?: Room }) {
       </div>
       {room.images.length ? (
         <div className="photo-gallery">
-          {room.images.map((photo, i) => (
-            <RoomVisual photo={photo} key={photo.src} priority={i === 0} />
+          {room.images.map((photo) => (
+            <RoomVisual photo={photo} key={photo.src} gallery />
           ))}
         </div>
       ) : (
@@ -149,6 +149,14 @@ export function Gallery({ room = featuredRoom }: { room?: Room }) {
               9 · LYON 1<sup>ER</sup>
             </small>
           </div>
+        </div>
+      )}
+      {room.images.length > 0 && (
+        <div className="gallery-footer">
+          <p>Découvrez les lieux et échangeons sur les besoins de votre pratique.</p>
+          <Button href={inquiryHref(room, true)} variant="text" event="request_visit_click">
+            Demander une visite
+          </Button>
         </div>
       )}
     </section>

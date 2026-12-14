@@ -69,7 +69,7 @@ Resend is called via its HTTPS API; no email SDK is needed. Successful acceptanc
 
 - No canonical production domain is invented; the suggested domain has not been purchased or configured.
 - Indexing is off, and preview environments remain noindex even if production indexing is enabled.
-- Genuine photographs and legal identity remain client inputs. The visual fallback is explicitly labelled; it does not pretend to show the room.
+- Three user-supplied clinic photographs are integrated. The room image visibly shows a Voluson; its caption distinguishes it from the confirmed Samsung V8 offer. Room/address confirmation and a current Samsung photograph remain outstanding; see docs/ASSETS.md. Legal identity also remains a client input.
 - Price stays HT. No VAT calculation or unconfirmed rental terms.
 - Analytics is inactive. Consent-gated hooks accept event names only. No cookies, external font downloads or embedded maps.
 - No deployment, domain changes, commits or pushes have been made.

@@ -1,6 +1,6 @@
 # Architecture and design
 
-This folder is a standalone rental website. Keep it in a separate repository and Vercel project from the patient-facing clinic website. No patient-site application code, credentials or assets are reused. No repository was initialized and no changes were committed or pushed.
+This folder is a standalone rental website. Keep it in a separate repository and Vercel project from the patient-facing clinic website. No patient-site application code or credentials are reused. The clinic photographs were supplied directly by the user in the rental project; no assets were copied from the patient repository. No repository was initialized and no changes were committed or pushed.
 
 ## Routes
 
@@ -43,7 +43,7 @@ src/
     rate-limit.ts     Shared production limiter; bounded local fallback
     analytics.ts      No-op until consent; event names only
     legal.ts          Confirmed legal information and readiness check
-public/images/        Authorized assets only; currently empty
+public/images/        User-supplied clinic photos; three used, one excluded
 scripts/              Launch readiness check
 tests/                Unit/route tests and Playwright flows
 ```

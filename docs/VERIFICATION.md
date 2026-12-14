@@ -1,6 +1,6 @@
 # Verification record
 
-Executed in the supplied workspace on 13 December 2026 using Node 22.21.0.
+The initial implementation checks below were executed on 13 December 2026 using Node 22.21.0. The photograph-integration update is recorded at the end of this document.
 
 | Check                                       | Result                                                                                 |
 | ------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -56,3 +56,19 @@ The initial automatic Next.js social-image file convention generated a localhost
 ## Release limitations
 
 Real photos, final legal/privacy data, approved domain, new email credentials/recipient and shared production rate limiter configuration remain outstanding. `check:launch` intentionally fails until those are completed. The local `.env.local` contains only nonsecret development settings. Production inquiries and public indexing remain disabled. See DEPLOYMENT.md for the complete checklist.
+
+## Photograph integration update
+
+Four user-supplied files were visually inspected and their actual dimensions, formats, checksums and metadata presence examined. Three are integrated; `hero1.webp` is excluded because it shows a different consultation-room setup. The depicted Voluson is explicitly distinguished from the Samsung V8 in the confirmed offer. See ASSETS.md for the image inventory and the outstanding room/address clarification.
+
+Executed after integration:
+
+- `npm run build`: passed; production pages generated with real image markup.
+- `npm test`: 18 tests passed, including actual file dimensions, distinct assets and truthful equipment labels.
+- `npm run test:built`: 6 tests passed. The homepage and room page each contain exactly one image preload for `clinic2.jpeg`, three lazy gallery images, responsive `sizes`/`srcset`, and optimized image URLs.
+- `npm run lint`: passed.
+- `npm run typecheck`: passed.
+- Browser execution was attempted and blocked by `EPERM` when binding `127.0.0.1:3100`. The 320, 375, 390, 768 and 1440 px image checks are prepared, including loading, pre-download frame reservation, caption/CTA visibility, gallery ratios, overflow, failure fallback and screenshots, but are not reported as passed.
+- No Lighthouse/performance score or visual crop verification is claimed. Source images were not altered. The patient-site Git working tree remains clean.
+
+The original Next.js 16.4.3 dependency is unchanged in this image task; the previously identified security upgrade remains a separate unresolved launch blocker.
